@@ -2,8 +2,12 @@
 
 # =============================================================================
 # dev-flow-hook
-# Claude Code hook for the running-dev-flow skill's state file.
-# (running-dev-flow の状態ファイル dev-flow.md を扱う Claude Code の hook。)
+# Claude Code and Codex hook for the running-dev-flow skill's state file. Both
+# send the same JSON and read the same answer, so one script serves both
+# (~/.claude/settings.json and ~/.codex/hooks.json).
+# (running-dev-flow の状態ファイル dev-flow.md を扱う、Claude Code と Codex の hook。
+#  どちらも同じ JSON を渡し同じ返事を読むので、1つのスクリプトで両方に使う
+#  （~/.claude/settings.json と ~/.codex/hooks.json）。)
 #
 # The file lives in the worktree's own git dir, so it is never committed and goes
 # away with `git wt -D`.
@@ -41,7 +45,9 @@ case "${1:-}" in
     state=$(sed -n 's/^状態: *//p' "$file" | head -n 1)
     [ "$state" = "作業中" ] || exit 0
     grep -q '^- \[ \]' "$file" || exit 0
-    printf '{"decision":"block","reason":"dev-flow.md の手順が残っています。次の手順に進むか、待つなら状態を「reviewer 待ち」か「ユーザー待ち」に書き換えてください。ユーザーの承認を得ていない確認があるなら、先へ進まず「ユーザー待ち」にして止まってください: %s"}\n' "$file"
+    # パスを JSON の文字列に入れるため、\ と " をエスケープする。JSON に書けない制御文字は落とす
+    json_file=$(printf '%s' "$file" | tr -d '\000-\037' | sed 's/\\/\\\\/g; s/"/\\"/g')
+    printf '{"decision":"block","reason":"dev-flow.md の手順が残っています。次の手順に進むか、待つなら状態を「reviewer 待ち」か「ユーザー待ち」に書き換えてください。ユーザーの承認を得ていない確認があるなら、先へ進まず「ユーザー待ち」にして止まってください: %s"}\n' "$json_file"
     ;;
   prompt)
     # エージェントに戻させると忘れ、Stop で止められずに後続の手順を飛ばして終わるため、ここで戻す
