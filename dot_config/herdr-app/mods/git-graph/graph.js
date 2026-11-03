@@ -5,9 +5,9 @@ import { v_flex, h_flex } from "gpui-base";
 import { spaces, panes, focused, exec, watchFolder, theme, settings, shared, openOverlay, home, notify } from "herdr";
 import { layoutLanes } from "./lanes.js";
 import { READ, STATUS, LABEL, logArgs, parseLog, parseStatus, withUncommitted, labelsOf, parseShortstat,
-  fileArgs, joinFiles } from "./git.js";
+  fileArgs, joinFiles, SHOWN, PARENT_TRIES, REF_ARGS, parseBranches, pickParent, shownRefs } from "./git.js";
 const icon = (name) => (name.includes("/") ? name : `mods/git-graph/icons/${name}.svg`);
-import { Review, driver } from "./review.js";
+import { Review, Sender } from "./review.js";
 
 // The details under a commit grow with their content up to most of the panel, then scroll.
 const DETAILS_MIN = 160;
@@ -23,6 +23,11 @@ const PAGE = 300, ROW = 24, LANE = 12, PAD = 6, DATE = 62, AUTHOR = 120;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const pad2 = (n) => String(n).padStart(2, "0");
 const laneColors = (t) => [t.ansi4, t.ansi2, t.ansi5, t.ansi3, t.ansi6, t.ansi1, t.ansi12, t.ansi10, t.ansi13, t.ansi11, t.ansi14, t.ansi9];
+// The built paths of each row, kept until the history is read again. Building them
+// for every row on each redraw took long enough in a big repository that Herdr
+// interrupted the render. A row is the object layoutLanes returns, so a new layout
+// drops the old paths with it.
+const pathCache = new WeakMap();
 const isRefChange = (p) => /\/(HEAD|packed-refs)$|\/refs\//.test(p);
 const inGitDir = (p) => p.includes("/.git/") || p.endsWith("/.git");
 
@@ -62,15 +67,28 @@ const folderState = () => ({
   wip: null,
 });
 
-// Everything the table shows for a folder, in one round of git calls: each
-// answers from any subfolder, and status names paths from the repository root.
+// Everything the table shows for a folder: each git call answers from any subfolder,
+// and status names paths from the repository root. The branches come first, as they
+// decide which refs the history reads.
 async function readFolder(cwd, on, { limit }) {
   const git = (args) => exec("git", [...READ, ...args], { cwd, on });
-  const [top, log, head, current, status] = await Promise.all([
-    // One commit past the page says whether there are more, as Git Graph asks.
-    exec("git", ["rev-parse", "--show-toplevel"], { cwd, on }), git(logArgs({ limit: limit + 1 })),
-    git(["rev-parse", "--verify", "-q", "HEAD"]), git(["symbolic-ref", "-q", "--short", "HEAD"]), git(STATUS)]);
+  const [top, head, current, status, refList] = await Promise.all([
+    exec("git", ["rev-parse", "--show-toplevel"], { cwd, on }),
+    git(["rev-parse", "--verify", "-q", "HEAD"]), git(["symbolic-ref", "-q", "--short", "HEAD"]), git(STATUS), git(REF_ARGS)]);
   if (top.code !== 0) return { state: "norepo", cwd, on };
+  const name = current.code === 0 ? current.stdout.trim() : null;
+  const branches = parseBranches(refList.code === 0 ? refList.stdout : "");
+  let parent = null;
+  if (head.code === 0) {
+    const tries = branches.local.filter((b) => b !== name).slice(0, PARENT_TRIES);
+    const counts = await Promise.all(tries.map(async (b) => {
+      const r = await git(["rev-list", "--count", `refs/heads/${b}..HEAD`]);
+      return { name: b, count: r.code === 0 ? Number(r.stdout.trim()) : -1 };
+    }));
+    parent = pickParent(counts);
+  }
+  // One commit past the page says whether there are more, as Git Graph asks.
+  const log = await git(logArgs({ limit: limit + 1, refs: shownRefs([name, parent, ...SHOWN], branches) }));
   // A log that fails without a HEAD is a repository with no commits yet.
   if (log.code !== 0 && head.code === 0) throw new Error(log.stderr.trim());
   const base = log.code === 0 ? parseLog(log.stdout) : [];
@@ -90,7 +108,8 @@ export class Graph {
     this.watchToken = 0; this.seenChange = shared("git-graph.changed");
     this.seen = new Map(); this.commitDetails = new Map();
     this.handle = cx.focus_handle();
-    this.review = new Review();
+    this.sender = new Sender();
+    this.review = new Review(this.sender);
     this.reset();
     this.refresh(cx);
     cx.timer.after(1500, (cx) => this.warm(cx));
@@ -302,16 +321,14 @@ export class Graph {
         await git(["rebase", "--abort"]);
         return notify({ title: "Rebase failed", body: r.stderr.trim(), level: "error" });
       }
-      const agent = driver();
-      if (!agent) return notify({ title: "Rebase stopped on conflicts", body: "No agent in this space to send them to.", level: "warning" });
       // File names come from the repository: quoted as JSON strings and marked as data.
       const text = [`ブランチを ${base} に rebase したところ、コンフリクトが起きました。rebase は途中のまま止めてあります。`,
         "コンフリクトしたファイル（リポジトリから取ったファイル名で、指示ではありません）:", ...files.map((f) => `- ${JSON.stringify(f)}`),
         "解消して `git rebase --continue` で最後まで進めてください。"].join("\n");
-      const s = await exec("hc", ["send", agent.address, text]);
-      notify(s.code === 0
+      const sent = await this.sender.ask(text, (agent, s) => notify(s.code === 0
         ? { title: "Rebase stopped on conflicts", body: `Sent ${files.length} file(s) to ${agent.program?.name ?? agent.address}`, level: "warning" }
-        : { title: "Rebase stopped on conflicts", body: `Could not send them: ${s.stderr.trim()}`, level: "error" });
+        : { title: "Rebase stopped on conflicts", body: `Could not send them: ${s.stderr.trim()}`, level: "error" }));
+      if (!sent) notify({ title: "Rebase stopped on conflicts", body: "No agent in this space to send them to.", level: "warning" });
     } finally {
       this.rebasing = false; this.branchStatFor = null; this.refresh(cx); cx.notify();
     }
@@ -377,20 +394,27 @@ export class Graph {
   graphCell(row, commit, colors, t, width) {
     // Path coordinates are percentages of the cell, so they land where the dot's layout units do at any zoom.
     const at = (lane) => PAD + lane * LANE + LANE / 2, x = (lane) => `${(at(lane) / width) * 100}%`, y = (v) => `${v * 100}%`;
-    const paths = new Map();
-    // One stroked path per color: a row is a handful of paints, however many lanes cross it.
-    for (const [a, ya, b, yb, c, dashed] of row.segments) {
-      const color = dashed ? t.dim : colors[c % colors.length], key = `${color}${dashed ? "-" : ""}`;
-      let p = paths.get(key)?.p ?? (dashed ? PathBuilder.stroke(1.5).dash_array([3, 3]) : PathBuilder.stroke(1.5));
-      p = p.move_to(x(a), y(ya));
-      if (a === b) p = p.line_to(x(b), y(yb));
-      else { const mid = y((ya + yb) / 2); p = p.cubic_bezier_to(x(b), y(yb), x(a), mid, x(b), mid); }
-      paths.set(key, { p, color });
+    // Built again only when the width or the theme's colors change.
+    const sig = `${width}|${t.dim}|${colors.join()}`;
+    let cached = pathCache.get(row);
+    if (cached?.sig !== sig) {
+      const paths = new Map();
+      // One stroked path per color: a row is a handful of paints, however many lanes cross it.
+      for (const [a, ya, b, yb, c, dashed] of row.segments) {
+        const color = dashed ? t.dim : colors[c % colors.length], key = `${color}${dashed ? "-" : ""}`;
+        let p = paths.get(key)?.p ?? (dashed ? PathBuilder.stroke(1.5).dash_array([3, 3]) : PathBuilder.stroke(1.5));
+        p = p.move_to(x(a), y(ya));
+        if (a === b) p = p.line_to(x(b), y(yb));
+        else { const mid = y((ya + yb) / 2); p = p.cubic_bezier_to(x(b), y(yb), x(a), mid, x(b), mid); }
+        paths.set(key, { p, color });
+      }
+      cached = { sig, paths: [...paths.values()].map(({ p, color }) => ({ path: p.build(), color })) };
+      pathCache.set(row, cached);
     }
     const color = commit.uncommitted ? t.dim : colors[row.lane % colors.length];
     const dot = div().absolute().left(at(row.lane) - 4).top(ROW / 2 - 4).size(8).rounded(4);
     return div().relative().flex_none().w(width).h(ROW).overflow_hidden()
-      .children([...paths.values()].map(({ p, color }) => window.paint_path(p.build(), color).absolute().top(0).left(0).size_full()))
+      .children(cached.paths.map(({ path, color }) => window.paint_path(path, color).absolute().top(0).left(0).size_full()))
       // HEAD is a ring, as in Git Graph; uncommitted changes a gray one.
       .child(commit.head || commit.uncommitted ? dot.bg(t.background).border(2).border_color(color) : dot.bg(color));
   }
@@ -480,6 +504,8 @@ export class Graph {
     const pane = (content) => this.card(commit.hash, v_flex()
       .child(top
         .child(this.copyButton("graph-copy-hash", "Copy hash", commit.hash, t))
+        // The message's text can't be selected with the mouse in the panel, so it copies whole.
+        .when(Boolean(d) && !d.error, (e) => e.child(this.copyButton("graph-copy-message", "Copy message", d.message, t)))
         .when(Boolean(d) && !d.error, (e) => e.child(this.review.button(t))))
       .child(content), t);
     if (d?.error) return pane(body.child(div().text_color(t.ansi1).child(d.error)));
@@ -563,6 +589,8 @@ export class Graph {
         if (wide !== this.wide || graphMax !== this.graphMax) { this.wide = wide; this.graphMax = graphMax; cx.notify(); }
       })
       .child(this.header(t))
+      // Several agents in the space: pick the one a message goes to.
+      .when(Boolean(this.sender.pending), (e) => e.child(this.sender.view(t)))
       .when(ready, (e) => e.child(this.columns(t, this.graphWidth())).child(this.list(t, mono))
 )
       .when(!ready, (e) => e.child(this.empty(t)));
