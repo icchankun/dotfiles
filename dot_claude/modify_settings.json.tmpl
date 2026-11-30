@@ -101,7 +101,8 @@ MANAGED = json.loads(r"""
     "caveman@caveman": true,
     "ponytail@ponytail": true,
     "databricks@claude-plugins-official": true,
-    "claude-security@claude-plugins-official": true
+    "claude-security@claude-plugins-official": true,
+    "egm@egm": true
   },
   "extraKnownMarketplaces": {
     "humanizer": {
@@ -120,6 +121,12 @@ MANAGED = json.loads(r"""
       "source": {
         "source": "github",
         "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "egm": {
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model"
       }
     }
   },
@@ -155,6 +162,8 @@ MANAGED["permissions"]["allow"] = [
     "WebSearch",
     *bash(AGENTS["commands"]["allow"]),
     "Bash(git push --force-with-lease)",
+    # EGM の金魚は plugin のキャッシュにあるペルソナと基準を読み、読めなければレビューせずに止まる。* はバージョンのディレクトリ
+    *[f"Read(~/.claude/plugins/cache/egm/egm/*/{d}/**)" for d in ("agents", "docs", "resources", "skills")],
 ]
 MANAGED["permissions"]["deny"] = [
     *[f"Read({g})" for g in secrets["workspace_globs"]],
