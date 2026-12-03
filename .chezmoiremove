@@ -11,3 +11,8 @@ Library/Logs/graphify-store.log
 .bin/codex-pr-review
 .bin/codex-dep-review
 .bin/prompt-tune-hook
+.bin/codex-dep-report
+.local/state/codex-pr-review/deps-shadow.tsv
+.local/state/codex-pr-review/deps-report.md
+.local/state/codex-pr-review/deps-report.json
+.local/state/codex-pr-review/report-week
