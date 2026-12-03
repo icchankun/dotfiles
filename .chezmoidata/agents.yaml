@@ -11,7 +11,7 @@ agents:
     codex:
       light: gpt-6-luna
       standard: gpt-6-luna
-      heavy: gpt-6.1-sol
+      heavy: gpt-6.2-sol
   commands:
     # 読むだけのコマンド。確認なしで通す
     allow:
