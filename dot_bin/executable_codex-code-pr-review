@@ -82,6 +82,7 @@ readonly MAX_PR_COMMITS=50
 # it and not me. (レビュー・インラインのコメント・返信の最後に付ける。自分ではなく
 #  Codex が書いたと分かるように。)
 readonly FOOTER='🤖 Generated with [Codex](https://openai.com/codex)'
+readonly CI_WAITING_CLOSING='CI が通ったら approve します。'
 
 readonly STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/codex-pr-review"
 readonly CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/codex-pr-review"
@@ -172,7 +173,7 @@ load_last_review() {
     map(select(.user.login == $me and (.body | test("<!-- codex-review:v1 "))))
     | sort_by(.submitted_at) | last // empty' <<<"$reviews")
 
-  last_round=0 last_head='' last_at='' last_state='' open='[]'
+  last_round=0 last_head='' last_at='' last_state='' last_ci_waiting=false open='[]'
   [ -n "$last" ] || return 0
   data=$(jq -r '.body | capture("codex-review:v1 round=(?<r>[0-9]+) head=(?<h>[0-9a-f]+) open=(?<d>[A-Za-z0-9+/=]+)") | "\(.r) \(.h) \(.d)"' <<<"$last") ||
     die "could not read the marker of the last review"
@@ -180,6 +181,7 @@ load_last_review() {
   open=$(printf '%s' "$data" | base64 --decode | jq -c '.open')
   last_at=$(jq -r .submitted_at <<<"$last")
   last_state=$(jq -r .state <<<"$last")
+  last_ci_waiting=$(jq -r '.body | contains("<!-- codex-review:ci-waiting -->")' <<<"$last")
 }
 
 # 作者が最後にコメントした時刻。なければ空。
@@ -240,14 +242,22 @@ checkout() {
   git -C "$bare" worktree add --quiet --detach "$tree" "$head"
 
   merge_base=$(git -C "$bare" merge-base "refs/heads/$base" "$head")
+  set_diff_scope
+}
 
-  # 2回目以降は前回から変わったところだけを読む。force push で前回の head が
-  # 消えていたら、PR 全体を読み直す。
-  diff_from=$merge_base
-  if [ -n "$last_head" ] && git -C "$bare" cat-file -e "$last_head^{commit}" 2>/dev/null &&
-    git -C "$bare" merge-base --is-ancestor "$last_head" "$head"; then
-    diff_from=$last_head
-  fi
+# 2回目以降は前回の head から変わったところだけを読む。rebase や base の merge で
+# base から入った変更を読まないよう、PR が変えたファイルに絞る。前回の head が
+# 消えていたら、PR 全体を読み直す。
+set_diff_scope() {
+  local path
+  diff_from=$merge_base pr_paths=(.)
+  [ -n "$last_head" ] || return 0
+  git -C "$bare" cat-file -e "$last_head^{commit}" 2>/dev/null || return 0
+  diff_from=$last_head pr_paths=()
+  while IFS= read -r path; do
+    pr_paths+=(":(literal)$path")
+  done < <(git -C "$bare" diff --name-only "$merge_base" "$head")
+  [ "${#pr_paths[@]}" -gt 0 ] || pr_paths=(.)
 }
 
 write_input() {
@@ -255,8 +265,8 @@ write_input() {
   mkdir -p "$run/input"
 
   jq '{number, title, body, author: .user.login, base: .base.ref, head: .head.sha, url: .html_url, draft}' <<<"$pr" >"$run/input/pr.json"
-  git -C "$tree" diff --no-color --no-ext-diff --src-prefix=a/ --dst-prefix=b/ "$diff_from" "$head" -- . "${SKIPPED_PATHSPECS[@]}" >"$run/input/diff.patch"
-  git -C "$tree" diff --name-only "$diff_from" "$head" | grep -vxF -f <(git -C "$tree" diff --name-only "$diff_from" "$head" -- . "${SKIPPED_PATHSPECS[@]}") >"$run/input/skipped-files" || true
+  git -C "$tree" diff --no-color --no-ext-diff --src-prefix=a/ --dst-prefix=b/ "$diff_from" "$head" -- "${pr_paths[@]}" "${SKIPPED_PATHSPECS[@]}" >"$run/input/diff.patch"
+  git -C "$tree" diff --name-only "$diff_from" "$head" -- "${pr_paths[@]}" | grep -vxF -f <(git -C "$tree" diff --name-only "$diff_from" "$head" -- "${pr_paths[@]}" "${SKIPPED_PATHSPECS[@]}") >"$run/input/skipped-files" || true
   [ "$round" -eq 1 ] || printf '%s\n' "$open" >"$run/input/previous.json"
   write_conversation
 
@@ -264,7 +274,7 @@ write_input() {
   # 解消したコミットをここから引く。
   git -C "$bare" log -n "$MAX_PR_COMMITS" --format='### %h %as %an%n%n%s%n%n%b' "$merge_base..$head" >"$run/input/commits.md" || true
 
-  git -C "$bare" diff --name-only "$diff_from" "$head" | head -n "$MAX_CONTEXT_FILES" >"$run/changed-files"
+  git -C "$bare" diff --name-only "$diff_from" "$head" -- "${pr_paths[@]}" | head -n "$MAX_CONTEXT_FILES" >"$run/changed-files"
   write_guidance
   write_history
   write_past_reviews
@@ -483,12 +493,19 @@ build_review() {
 #  本文の最後に付ける締めの種類で、ready / ci_waived / comment。extra はその後ろに続ける。)
 post_review() {
   local file="$1" event="$2" kind="$3" extra="${4:-}"
-  jq --arg event "$event" --arg kind "$kind" --arg extra "$extra" --arg footer "$FOOTER" '
-    {commit_id, event: $event, comments,
-     body: (.body + ((((.closings // {})[$kind] // "") + $extra) | if . == "" then "" else "\n\n" + . end) + "\n\n" + $footer + "\n\n" + .marker)}' "$file" |
+  local include_details=true
+  if [ "$event" = APPROVE ] && ci_waiting_posted; then
+    include_details=false
+  fi
+  jq --arg event "$event" --arg kind "$kind" --arg extra "$extra" --arg footer "$FOOTER" --argjson include_details "$include_details" '
+    {commit_id, event: $event, comments: (if $include_details then .comments else [] end),
+     body: ([(if $include_details then .body else "" end), (((.closings // {})[$kind] // "") + $extra), $footer, .marker]
+       | map(select(. != "")) | join("\n\n"))}' "$file" |
     gh api -X POST "repos/$repo/pulls/$number/reviews" --input - --jq .html_url ||
     die "could not post the review; it is kept at $file"
-  post_replies "$file"
+  if [ "$include_details" = true ]; then
+    post_replies "$file"
+  fi
 }
 
 # Reply on the inline comment this script left for each settled finding. A
@@ -538,17 +555,28 @@ judge_ci_failure() {
   mv "$file.new" "$file"
 }
 
+# この head で「CI 待ち」のレビューを投稿済みか。
+ci_waiting_posted() {
+  [ "${last_ci_waiting:-false}" = true ] && [ "$last_head" = "$head" ]
+}
+
+post_ci_waiting_review() {
+  ci_waiting_posted && return 0
+  post_review "$1" COMMENT ci_waived "$CI_WAITING_CLOSING"$'\n\n<!-- codex-review:ci-waiting -->'
+}
+
 # 指摘の残っていないレビューを、CI の結果を見て投稿する。通れば approve する。落ちたら
 # 通してよいかを advisor に聞き、通せないなら回復を待つ。
 finish_when_ci_done() {
-  local file="$1" failed names since
+  local file="$1" failed names since state
   if [ "$author" = "$me" ]; then
     post_review "$file" COMMENT ci_waived
     rm -f "$pending"
     result commented
     exit 0
   fi
-  case "$(ci_state)" in
+  state=$(ci_state)
+  case "$state" in
     pass)
       post_review "$file" APPROVE ready
       rm -f "$pending"
@@ -556,6 +584,9 @@ finish_when_ci_done() {
       exit 6
       ;;
     pending|unknown)
+      if [ "$state" = pending ]; then
+        post_ci_waiting_review "$file"
+      fi
       printf '%s#%s: waiting for CI\n' "$repo" "$number"
       result waiting
       exit 3
@@ -581,6 +612,7 @@ finish_when_ci_done() {
   since=$(jq -r .since "$file")
   [ $(($(date +%s) - since)) -lt $((CI_WAIT_HOURS * 3600)) ] ||
     handover "指摘は残っていませんが、CI（${names}）が ${CI_WAIT_HOURS} 時間たっても通りません"
+  post_ci_waiting_review "$file"
   printf '%s#%s: CI failed (%s); waiting for it to recover\n' "$repo" "$number" "$names"
   result waiting
   exit 3
@@ -591,8 +623,14 @@ show() {
   if [ "$author" = "$me" ] && [ "$(jq -r .ready "$run/review.json")" = true ]; then
     jq -r '"\n" + .closings.ci_waived' "$run/review.json"
   elif [ "$(jq -r .ready "$run/review.json")" = true ]; then
-    printf '\n(CI: %s。pass なら締めは次の1行で approve する)\n' "$(ci_state)"
-    jq -r '.closings.ready' "$run/review.json"
+    local state
+    state=$(ci_state)
+    if [ "$state" = pending ]; then
+      jq -r --arg closing "$CI_WAITING_CLOSING" '"\n" + .closings.ci_waived + $closing' "$run/review.json"
+    else
+      printf '\n(CI: %s。pass なら締めは次の1行で approve する)\n' "$state"
+      jq -r '.closings.ready' "$run/review.json"
+    fi
   else
     jq -r '"\n" + .closings.comment' "$run/review.json"
   fi
