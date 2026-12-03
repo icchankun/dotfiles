@@ -18,6 +18,8 @@
 #     拾い、閉じるまで追い続ける。レビューを投稿すると GitHub は依頼を消すが、その
 #     あとのラウンドも見る必要があるため。)
 #   - 自分が作成した open で draft でない PR も、同じ一覧に足す。
+#   - Renovate と Dependabot の PR は外す。依存更新として codex-dep-pr-review が
+#     見るので、両方に流すと1つの PR に結論の違うレビューが2つ付く。
 #   - リリースの PR は外す。それぞれの PR でレビュー済みの変更をまとめたもの
 #     なので、もう一度レビューしても Codex の利用枠を使うだけなので。ベースの
 #     ブランチでは決めない（すべての PR を main に出すリポジトリもある）。
@@ -210,11 +212,14 @@ main() {
     [ "$used" -lt "$MAX_PRS" ] || { log "used Codex on $MAX_PRS pull requests; the rest wait"; break; }
 
     repo="${pr%%#*}" number="${pr##*#}"
-    state=$(gh pr view "$number" -R "$repo" --json state,isDraft,title,headRefName,labels |
-      jq -r "def release: $RELEASE_JQ;"' if .state != "OPEN" then "closed" elif release then "release" elif .isDraft then "draft" else "open" end') ||
+    state=$(gh pr view "$number" -R "$repo" --json state,isDraft,title,headRefName,labels,author |
+      jq -r "def release: $RELEASE_JQ;"'
+        def dependency: (.author.login // "") | test("^(app/)?(renovate|dependabot)(\\[bot\\])?$");
+        if .state != "OPEN" then "closed" elif dependency then "dependency" elif release then "release" elif .isDraft then "draft" else "open" end') ||
       { log "$pr: could not read"; continue; }
     case "$state" in
       closed) untrack "$pr"; log "$pr: closed; no longer followed"; continue ;;
+      dependency) untrack "$pr"; log "$pr: a dependency update; left to codex-dep-pr-review"; continue ;;
       release) untrack "$pr"; log "$pr: a release pull request; not reviewed"; continue ;;
       draft) continue ;;
     esac
