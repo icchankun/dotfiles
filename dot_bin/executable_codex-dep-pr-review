@@ -45,9 +45,9 @@
 
 set -euo pipefail
 
-readonly REVIEWER_MODEL=gpt-6.1-sol
+readonly REVIEWER_MODEL=gpt-6.2-sol
 readonly REVIEWER_EFFORT=high
-readonly ADVISOR_MODEL=gpt-6.1-sol
+readonly ADVISOR_MODEL=gpt-6.2-sol
 readonly ADVISOR_EFFORT=xhigh
 
 # レビューの最後に付ける。自分ではなく Codex が書いたと分かるように。
