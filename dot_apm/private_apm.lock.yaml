@@ -1,5 +1,5 @@
 lockfile_version: '1'
-generated_at: '2026-12-02T01:56:23.097001+00:00'
+generated_at: '2026-12-04T01:17:26.214221+00:00'
 apm_version: 0.31.0
 dependencies:
 - repo_url: anthropics/claude-plugins-official
@@ -801,9 +801,9 @@ dependencies:
 - repo_url: icchankun/skills
   name: icchankun-skills
   host: github.com
-  resolved_commit: 5ac616e5a78b3748017bfebd7edd91996d8801db
+  resolved_commit: 51b91ab80009905e82949b23cc74df68c0da5323
   resolved_ref: main
-  version: 5ac616e
+  version: 51b91ab
   package_type: marketplace_plugin
   deployed_files:
   - .agents/skills/capturing-screens
@@ -1049,7 +1049,7 @@ dependencies:
     .claude/skills/writing-explainer-pages/SKILL.md: sha256:9cf2213af19f860e9c1b3ec0b90a2b67b0254552c0ad607bae95f3f536401c72
     .claude/skills/writing-notion-docs/SKILL.md: sha256:94260d0e4ac9704ccd362016bcb8182e294479401282442061ad895217aeee38
     .claude/skills/writing-slack-messages/SKILL.md: sha256:ea2bc5b8f60d4ac65d788cf94b1a28624f195755c2cd52c4ef9470d254b2e3b1
-  content_hash: sha256:a0c84740ba11ab37c19b312e568f2403781d68a40175dbd2ae5a5f2a3f97ad0e
+  content_hash: sha256:3b1756e6c443eb54884721104640fb4d4232203d406fd37961c38dded390e5e3
 - repo_url: mattpocock/skills
   name: mattpocock-skills
   host: github.com
