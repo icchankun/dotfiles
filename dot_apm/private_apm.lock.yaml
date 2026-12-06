@@ -1,5 +1,5 @@
 lockfile_version: '1'
-generated_at: '2026-12-04T01:17:26.214221+00:00'
+generated_at: '2026-12-06T01:23:48.161718+00:00'
 apm_version: 0.31.0
 dependencies:
 - repo_url: anthropics/claude-plugins-official
@@ -801,9 +801,9 @@ dependencies:
 - repo_url: icchankun/skills
   name: icchankun-skills
   host: github.com
-  resolved_commit: 51b91ab80009905e82949b23cc74df68c0da5323
+  resolved_commit: 9793092c02d0928ae2b55b38d35b768e1878531d
   resolved_ref: main
-  version: 51b91ab
+  version: '9793092'
   package_type: marketplace_plugin
   deployed_files:
   - .agents/skills/capturing-screens
@@ -825,6 +825,11 @@ dependencies:
   - .agents/skills/creating-git-branches/SKILL.md
   - .agents/skills/creating-pull-requests
   - .agents/skills/creating-pull-requests/SKILL.md
+  - .agents/skills/creating-pull-requests/scripts/base-branch.sh
+  - .agents/skills/creating-verify-skills
+  - .agents/skills/creating-verify-skills/SKILL.md
+  - .agents/skills/designing-changes
+  - .agents/skills/designing-changes/SKILL.md
   - .agents/skills/dispatching-tasks
   - .agents/skills/dispatching-tasks/SKILL.md
   - .agents/skills/following-repo-conventions
@@ -835,6 +840,8 @@ dependencies:
   - .agents/skills/herdr-coding/SKILL.md
   - .agents/skills/humanizer-ja
   - .agents/skills/humanizer-ja/SKILL.md
+  - .agents/skills/noting-repo-conventions
+  - .agents/skills/noting-repo-conventions/SKILL.md
   - .agents/skills/planning-manual-checks
   - .agents/skills/planning-manual-checks/SKILL.md
   - .agents/skills/planning-manual-checks/references/viewpoints.md
@@ -848,8 +855,11 @@ dependencies:
   - .agents/skills/recording-manual-checks/SKILL.md
   - .agents/skills/resolving-pr-reviews
   - .agents/skills/resolving-pr-reviews/SKILL.md
+  - .agents/skills/resolving-pr-reviews/references/replies.md
   - .agents/skills/resolving-pr-reviews/references/watching.md
   - .agents/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb
+  - .agents/skills/resolving-pr-reviews/scripts/wait-copilot.sh
+  - .agents/skills/resolving-pr-reviews/scripts/watch-reviews.sh
   - .agents/skills/reviewing-git-diffs
   - .agents/skills/reviewing-git-diffs/SKILL.md
   - .agents/skills/reviewing-git-diffs/scripts/snapshot.sh
@@ -901,14 +911,17 @@ dependencies:
   - .claude/skills/creating-git-branches/SKILL.md
   - .claude/skills/creating-pull-requests
   - .claude/skills/creating-pull-requests/SKILL.md
+  - .claude/skills/creating-pull-requests/scripts/base-branch.sh
+  - .claude/skills/creating-verify-skills
+  - .claude/skills/creating-verify-skills/SKILL.md
+  - .claude/skills/designing-changes
+  - .claude/skills/designing-changes/SKILL.md
   - .claude/skills/dispatching-tasks
   - .claude/skills/dispatching-tasks/SKILL.md
-  - .claude/skills/following-repo-conventions
-  - .claude/skills/following-repo-conventions/SKILL.md
   - .claude/skills/handover
   - .claude/skills/handover/SKILL.md
-  - .claude/skills/herdr-coding
-  - .claude/skills/herdr-coding/SKILL.md
+  - .claude/skills/noting-repo-conventions
+  - .claude/skills/noting-repo-conventions/SKILL.md
   - .claude/skills/planning-manual-checks
   - .claude/skills/planning-manual-checks/SKILL.md
   - .claude/skills/planning-manual-checks/references/viewpoints.md
@@ -922,8 +935,11 @@ dependencies:
   - .claude/skills/recording-manual-checks/SKILL.md
   - .claude/skills/resolving-pr-reviews
   - .claude/skills/resolving-pr-reviews/SKILL.md
+  - .claude/skills/resolving-pr-reviews/references/replies.md
   - .claude/skills/resolving-pr-reviews/references/watching.md
   - .claude/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb
+  - .claude/skills/resolving-pr-reviews/scripts/wait-copilot.sh
+  - .claude/skills/resolving-pr-reviews/scripts/watch-reviews.sh
   - .claude/skills/reviewing-git-diffs
   - .claude/skills/reviewing-git-diffs/SKILL.md
   - .claude/skills/reviewing-git-diffs/scripts/snapshot.sh
@@ -953,36 +969,43 @@ dependencies:
   - .claude/skills/writing-slack-messages
   - .claude/skills/writing-slack-messages/SKILL.md
   deployed_file_hashes:
-    .agents/skills/capturing-screens/SKILL.md: sha256:097ab2b12f5d06b55b016968ddb63b3613f7721edb746a96318d81130ab023cc
+    .agents/skills/capturing-screens/SKILL.md: sha256:cdc8a2e593da8dbf177750b4ed98e5e8bdb29aa01b9899db25a906f3b45cd3a5
     .agents/skills/checking-library-updates/SKILL.md: sha256:718519da08a0df528e6aa003dce093d6bae33212834c9acf02ce1c4eec1609dd
     .agents/skills/checking-library-updates/schemas/verdict.json: sha256:a06ec4a04da88a2025ccd8fc9af58c2a928946f2628d4c33274e04a3b58057cf
     .agents/skills/checking-review-findings/SKILL.md: sha256:705a0b91dc96441b01284fe58962fc296a6027d01f6ca9a72a0e07bdf992e026
-    .agents/skills/committing-git-changes/SKILL.md: sha256:707a441b6cc6cc833842109024b7b62bee216ca1ad166c067292e7700fef7507
+    .agents/skills/committing-git-changes/SKILL.md: sha256:52d23dba899b8d818b127e40a53e6144faf3d7734b900ea23a330c83010eb14d
     .agents/skills/committing-git-changes/references/diagrams.md: sha256:8b5894e1fb63cc47b003d03ca47c6d4010f5d7e81d259739b52f611aa470c3f2
     .agents/skills/committing-git-changes/references/disclosure.md: sha256:0494b690d81e04a787addb64de537221c0069a97101d0b2b0f1cfde1c3b55334
     .agents/skills/committing-git-changes/references/message.md: sha256:574066a8b06b3c1367de9c49ee752b3f7dc0babf47fc8bd7c805cf6b239f527f
     .agents/skills/committing-git-changes/references/templates.md: sha256:469b6cb1d59206c2196d0d892ff864c31c0dc9b970af881effb1df553b9499ed
-    .agents/skills/committing-git-changes/scripts/check_gitmoji.py: sha256:0c32f8d386b11f586e3991591ebe2f1c5465797c6a03cde0f0a124f72a5649c7
+    .agents/skills/committing-git-changes/scripts/check_gitmoji.py: sha256:15e2b775fefc0155ee7d2bbd1de3ba092bd6c2f4e7bddfc5ba3c9482262f6020
     .agents/skills/committing-git-changes/scripts/gitmojis.json: sha256:e9df5954b1fdf4ed4f7a522906c59ec709269527d6b4233c1f6848e6a54adfca
-    .agents/skills/creating-git-branches/SKILL.md: sha256:be35b1edcd1dc8f01e3332d8449562ff06dbbc6dd446c30e95972708b99c6d07
-    .agents/skills/creating-pull-requests/SKILL.md: sha256:c0ca8dacdabc36a4d413d0dbb254a2b532ae6034897b1e1c90acca80c3ad8c9e
-    .agents/skills/dispatching-tasks/SKILL.md: sha256:042aba5246774505e0ad994fc150dc86b0600fb691c5815866986439fc24854d
+    .agents/skills/creating-git-branches/SKILL.md: sha256:c7733d5ba8ba8c30ac1be540dcca6ab72bcef5dd15a63d2a66e9d02622f1f8ac
+    .agents/skills/creating-pull-requests/SKILL.md: sha256:7cb2dc9ef06e5f102234cd9bf395b527e4919bf8debd17c038ba103573347aba
+    .agents/skills/creating-pull-requests/scripts/base-branch.sh: sha256:1276c32fd75b2bca485009b1c20cc34653fedae45acd1121655ba93145ae527a
+    .agents/skills/creating-verify-skills/SKILL.md: sha256:af5f74812e8405c195c71e6bf4146ad562a4c0a08037d9fac0199ce67c941906
+    .agents/skills/designing-changes/SKILL.md: sha256:91ea9ae9253412a5e6283bb8315c2f7b2a89535eaccb29f9c90da10e4e8755d8
+    .agents/skills/dispatching-tasks/SKILL.md: sha256:996d027ba79801fce59020ee7d0277535dfa653ef235d8434d67401be7826ea8
     .agents/skills/following-repo-conventions/SKILL.md: sha256:dc60306d2b760a6010fbfe3bba65c399b7de8b39a2a74986dd5dfbf20fa0d13d
     .agents/skills/handover/SKILL.md: sha256:d77e7ea1613630c39cd43a9055adb6ab4592f87e7bacdf9166dd25aa001012c4
     .agents/skills/herdr-coding/SKILL.md: sha256:154a33a53a61a63fd548a6952b006dbe5a363f077637777060e88cea67a10136
     .agents/skills/humanizer-ja/SKILL.md: sha256:6cd8a16cc3329a6b185603023e3d2fc40d009cfb6edfa84aaf8443c99273c93f
-    .agents/skills/planning-manual-checks/SKILL.md: sha256:935fd497f9455ec9daf1659d65c19707b74734f28332e7a926f504d4caec64d3
+    .agents/skills/noting-repo-conventions/SKILL.md: sha256:cf814e9da836c0359fc36735dd0d3f7412b27aaab2550a72e6ddfa3e9c1e3040
+    .agents/skills/planning-manual-checks/SKILL.md: sha256:cc6200f00ce021e6a9c4cf71b8a9c465ca426b092f24f65aaea05065ce441e75
     .agents/skills/planning-manual-checks/references/viewpoints.md: sha256:9fb8ba7eead294d2be98f39c0cd9b0cf839c32e70cd9d6cc03e4920ab5ab5969
-    .agents/skills/recording-browser-videos/SKILL.md: sha256:6cf8a486c133f5cf5f505b045fccd314a7a033346a55af51cd3bffb435b1af45
-    .agents/skills/recording-browser-videos/references/browser.md: sha256:3d66ca316dcb734df02d12e09bef15be7c86549fca5f381a18cbb6535a079f7c
+    .agents/skills/recording-browser-videos/SKILL.md: sha256:198b9af4faceaaeedd085a9b6db2327b4174383e538b2d9dfeafcebed4eee20b
+    .agents/skills/recording-browser-videos/references/browser.md: sha256:7eb82772a7eb38bbb5f50e86f00259871fb964baab1099918ab053c78dcf1a86
     .agents/skills/recording-browser-videos/scripts/decor.js: sha256:5cb7c704b37f8878028e113a77f1620752dc61b8f73388dfba0da7b76602241d
-    .agents/skills/recording-browser-videos/scripts/lib.sh: sha256:83d83c71255c6fa42afcc0e0ed616d82fa23d1758c3ddec50293c52ad0f7cf5d
-    .agents/skills/recording-browser-videos/scripts/record-scenes.sh: sha256:88186d8b38427130e3e207093db2dd93e1109a0a37efb392f4f1339e771d1b63
-    .agents/skills/recording-manual-checks/SKILL.md: sha256:ad9431cac1fb8286a48faeed0e7fb440d190eb193d12f99fadefbf69c7d99202
-    .agents/skills/resolving-pr-reviews/SKILL.md: sha256:d8ae8265312776f5dd56df177d78cc80341d38787464de4fd13146025e00e5b6
-    .agents/skills/resolving-pr-reviews/references/watching.md: sha256:aa4221f46ecc51000a8d66e91dd4d4a12f006280bd8d8f76b5e0e3c863f90d65
-    .agents/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb: sha256:89bf297bae877a59cdd5802665d28ed1c56c6587f14219ce59883e1b347f981d
-    .agents/skills/reviewing-git-diffs/SKILL.md: sha256:dc7aa5dc296ce0288691e9866be74ef3b7d24396781742055bb463cb6fc2c8f0
+    .agents/skills/recording-browser-videos/scripts/lib.sh: sha256:8f2f548660f5709b1b80dd79bece05afbf062bc6c67216c65ef5af3578bc882a
+    .agents/skills/recording-browser-videos/scripts/record-scenes.sh: sha256:5440dbea05540e4e71d76eb9ef12eac4f99770b7bc964fa29f949821dd6a124d
+    .agents/skills/recording-manual-checks/SKILL.md: sha256:783041bf008837493ccfab79706fd30addfefb4331efad65e3c7fb5f4f96424e
+    .agents/skills/resolving-pr-reviews/SKILL.md: sha256:c8a248d28df8682dc14fdd56cbeb589bc99385097a5ee6cb93b4a51bf8c02e9b
+    .agents/skills/resolving-pr-reviews/references/replies.md: sha256:9e492022f2aa2389614358d37a29adbaacb2644160e12c57227f02fd39a32001
+    .agents/skills/resolving-pr-reviews/references/watching.md: sha256:51fc06c6e5199d34171ce825282554fce1a6a4faa543e146ba27ac2df5225878
+    .agents/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb: sha256:8c6beaba993368d7953ea6fb1d92d9fd6e7b069054deff2d98eaad864f41b764
+    .agents/skills/resolving-pr-reviews/scripts/wait-copilot.sh: sha256:07a007a05b8ea4d032049a48c01f99c652b6ad56f847efbb8b50d09eed81e212
+    .agents/skills/resolving-pr-reviews/scripts/watch-reviews.sh: sha256:aebc523e970d3960979a32d3aac5bfc8c613de38d2476ee9d403b2cbaf2e93df
+    .agents/skills/reviewing-git-diffs/SKILL.md: sha256:ed47233f04aaa8f399876d04838291e5b9156b61b6921253362240de2d22ff44
     .agents/skills/reviewing-git-diffs/scripts/snapshot.sh: sha256:53af0f4be563a48423831dc37366d0019c08ee794f96b6933d376741abecf218
     .agents/skills/reviewing-pull-requests/SKILL.md: sha256:8acaa8bb427f723e2e9b4f7e8b191c09d0715217fc78eb090f7ae4e899a50bda
     .agents/skills/reviewing-pull-requests/references/guidelines/backend.md: sha256:8623e13a1ec2ecef86cdd024e85cccf0b1d006b413075bb288d2a58e5224baa0
@@ -995,43 +1018,48 @@ dependencies:
     .agents/skills/reviewing-writing/SKILL.md: sha256:3c01f14f3652490635b02fc03bf270e4c5bc5fedbcbc34c11e22e8f001681e89
     .agents/skills/reviewing-writing/references/diagrams.md: sha256:8b5894e1fb63cc47b003d03ca47c6d4010f5d7e81d259739b52f611aa470c3f2
     .agents/skills/reviewing-writing/textlintrc.json: sha256:2005a62818e93015b12b4095c211fc0628e15c3e7f778b37133197f9db5285bf
-    .agents/skills/running-dev-flow/SKILL.md: sha256:175c293dacffc91f35c90e692e196e571b8d135ad21a9dac8e16fe846155b52e
-    .agents/skills/stacking-pull-requests/SKILL.md: sha256:ccb0692ee20435a5c693145a3dd58a11c1086775324d7fa6f581e67749894dd0
+    .agents/skills/running-dev-flow/SKILL.md: sha256:dfe33c1ddf7bd6e69a62d41a9dcc4eafb96104ad747c031e438d4f4aa035788c
+    .agents/skills/stacking-pull-requests/SKILL.md: sha256:67871bcb3b36905038cc7878eb777ba62b2fdeedbf5f23d3f8ba05eea37f8d60
     .agents/skills/tuning-japanese-prompts/SKILL.md: sha256:17391b5e5d9384bc24d4402aa573d7ebabd0c8f70f4cdf075abbebb60d029331
     .agents/skills/uploading-pr-media/SKILL.md: sha256:e5461f312f407c70ac3d823cb706eacb0d893bcc376e13152027c670c8d517b5
     .agents/skills/writing-code-comments/SKILL.md: sha256:059b1e249fdd35b7f19c36ee9d832ffa12da061ad330e793a2eb27e48499d52d
     .agents/skills/writing-explainer-pages/SKILL.md: sha256:9cf2213af19f860e9c1b3ec0b90a2b67b0254552c0ad607bae95f3f536401c72
     .agents/skills/writing-notion-docs/SKILL.md: sha256:94260d0e4ac9704ccd362016bcb8182e294479401282442061ad895217aeee38
     .agents/skills/writing-slack-messages/SKILL.md: sha256:ea2bc5b8f60d4ac65d788cf94b1a28624f195755c2cd52c4ef9470d254b2e3b1
-    .claude/skills/capturing-screens/SKILL.md: sha256:097ab2b12f5d06b55b016968ddb63b3613f7721edb746a96318d81130ab023cc
+    .claude/skills/capturing-screens/SKILL.md: sha256:cdc8a2e593da8dbf177750b4ed98e5e8bdb29aa01b9899db25a906f3b45cd3a5
     .claude/skills/checking-library-updates/SKILL.md: sha256:718519da08a0df528e6aa003dce093d6bae33212834c9acf02ce1c4eec1609dd
     .claude/skills/checking-library-updates/schemas/verdict.json: sha256:a06ec4a04da88a2025ccd8fc9af58c2a928946f2628d4c33274e04a3b58057cf
     .claude/skills/checking-review-findings/SKILL.md: sha256:705a0b91dc96441b01284fe58962fc296a6027d01f6ca9a72a0e07bdf992e026
-    .claude/skills/committing-git-changes/SKILL.md: sha256:707a441b6cc6cc833842109024b7b62bee216ca1ad166c067292e7700fef7507
+    .claude/skills/committing-git-changes/SKILL.md: sha256:52d23dba899b8d818b127e40a53e6144faf3d7734b900ea23a330c83010eb14d
     .claude/skills/committing-git-changes/references/diagrams.md: sha256:8b5894e1fb63cc47b003d03ca47c6d4010f5d7e81d259739b52f611aa470c3f2
     .claude/skills/committing-git-changes/references/disclosure.md: sha256:0494b690d81e04a787addb64de537221c0069a97101d0b2b0f1cfde1c3b55334
     .claude/skills/committing-git-changes/references/message.md: sha256:574066a8b06b3c1367de9c49ee752b3f7dc0babf47fc8bd7c805cf6b239f527f
     .claude/skills/committing-git-changes/references/templates.md: sha256:469b6cb1d59206c2196d0d892ff864c31c0dc9b970af881effb1df553b9499ed
-    .claude/skills/committing-git-changes/scripts/check_gitmoji.py: sha256:0c32f8d386b11f586e3991591ebe2f1c5465797c6a03cde0f0a124f72a5649c7
+    .claude/skills/committing-git-changes/scripts/check_gitmoji.py: sha256:15e2b775fefc0155ee7d2bbd1de3ba092bd6c2f4e7bddfc5ba3c9482262f6020
     .claude/skills/committing-git-changes/scripts/gitmojis.json: sha256:e9df5954b1fdf4ed4f7a522906c59ec709269527d6b4233c1f6848e6a54adfca
-    .claude/skills/creating-git-branches/SKILL.md: sha256:be35b1edcd1dc8f01e3332d8449562ff06dbbc6dd446c30e95972708b99c6d07
-    .claude/skills/creating-pull-requests/SKILL.md: sha256:c0ca8dacdabc36a4d413d0dbb254a2b532ae6034897b1e1c90acca80c3ad8c9e
-    .claude/skills/dispatching-tasks/SKILL.md: sha256:042aba5246774505e0ad994fc150dc86b0600fb691c5815866986439fc24854d
-    .claude/skills/following-repo-conventions/SKILL.md: sha256:dc60306d2b760a6010fbfe3bba65c399b7de8b39a2a74986dd5dfbf20fa0d13d
+    .claude/skills/creating-git-branches/SKILL.md: sha256:c7733d5ba8ba8c30ac1be540dcca6ab72bcef5dd15a63d2a66e9d02622f1f8ac
+    .claude/skills/creating-pull-requests/SKILL.md: sha256:7cb2dc9ef06e5f102234cd9bf395b527e4919bf8debd17c038ba103573347aba
+    .claude/skills/creating-pull-requests/scripts/base-branch.sh: sha256:1276c32fd75b2bca485009b1c20cc34653fedae45acd1121655ba93145ae527a
+    .claude/skills/creating-verify-skills/SKILL.md: sha256:af5f74812e8405c195c71e6bf4146ad562a4c0a08037d9fac0199ce67c941906
+    .claude/skills/designing-changes/SKILL.md: sha256:91ea9ae9253412a5e6283bb8315c2f7b2a89535eaccb29f9c90da10e4e8755d8
+    .claude/skills/dispatching-tasks/SKILL.md: sha256:996d027ba79801fce59020ee7d0277535dfa653ef235d8434d67401be7826ea8
     .claude/skills/handover/SKILL.md: sha256:d77e7ea1613630c39cd43a9055adb6ab4592f87e7bacdf9166dd25aa001012c4
-    .claude/skills/herdr-coding/SKILL.md: sha256:154a33a53a61a63fd548a6952b006dbe5a363f077637777060e88cea67a10136
-    .claude/skills/planning-manual-checks/SKILL.md: sha256:935fd497f9455ec9daf1659d65c19707b74734f28332e7a926f504d4caec64d3
+    .claude/skills/noting-repo-conventions/SKILL.md: sha256:cf814e9da836c0359fc36735dd0d3f7412b27aaab2550a72e6ddfa3e9c1e3040
+    .claude/skills/planning-manual-checks/SKILL.md: sha256:cc6200f00ce021e6a9c4cf71b8a9c465ca426b092f24f65aaea05065ce441e75
     .claude/skills/planning-manual-checks/references/viewpoints.md: sha256:9fb8ba7eead294d2be98f39c0cd9b0cf839c32e70cd9d6cc03e4920ab5ab5969
-    .claude/skills/recording-browser-videos/SKILL.md: sha256:6cf8a486c133f5cf5f505b045fccd314a7a033346a55af51cd3bffb435b1af45
-    .claude/skills/recording-browser-videos/references/browser.md: sha256:3d66ca316dcb734df02d12e09bef15be7c86549fca5f381a18cbb6535a079f7c
+    .claude/skills/recording-browser-videos/SKILL.md: sha256:198b9af4faceaaeedd085a9b6db2327b4174383e538b2d9dfeafcebed4eee20b
+    .claude/skills/recording-browser-videos/references/browser.md: sha256:7eb82772a7eb38bbb5f50e86f00259871fb964baab1099918ab053c78dcf1a86
     .claude/skills/recording-browser-videos/scripts/decor.js: sha256:5cb7c704b37f8878028e113a77f1620752dc61b8f73388dfba0da7b76602241d
-    .claude/skills/recording-browser-videos/scripts/lib.sh: sha256:83d83c71255c6fa42afcc0e0ed616d82fa23d1758c3ddec50293c52ad0f7cf5d
-    .claude/skills/recording-browser-videos/scripts/record-scenes.sh: sha256:88186d8b38427130e3e207093db2dd93e1109a0a37efb392f4f1339e771d1b63
-    .claude/skills/recording-manual-checks/SKILL.md: sha256:ad9431cac1fb8286a48faeed0e7fb440d190eb193d12f99fadefbf69c7d99202
-    .claude/skills/resolving-pr-reviews/SKILL.md: sha256:d8ae8265312776f5dd56df177d78cc80341d38787464de4fd13146025e00e5b6
-    .claude/skills/resolving-pr-reviews/references/watching.md: sha256:aa4221f46ecc51000a8d66e91dd4d4a12f006280bd8d8f76b5e0e3c863f90d65
-    .claude/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb: sha256:89bf297bae877a59cdd5802665d28ed1c56c6587f14219ce59883e1b347f981d
-    .claude/skills/reviewing-git-diffs/SKILL.md: sha256:dc7aa5dc296ce0288691e9866be74ef3b7d24396781742055bb463cb6fc2c8f0
+    .claude/skills/recording-browser-videos/scripts/lib.sh: sha256:8f2f548660f5709b1b80dd79bece05afbf062bc6c67216c65ef5af3578bc882a
+    .claude/skills/recording-browser-videos/scripts/record-scenes.sh: sha256:5440dbea05540e4e71d76eb9ef12eac4f99770b7bc964fa29f949821dd6a124d
+    .claude/skills/recording-manual-checks/SKILL.md: sha256:783041bf008837493ccfab79706fd30addfefb4331efad65e3c7fb5f4f96424e
+    .claude/skills/resolving-pr-reviews/SKILL.md: sha256:c8a248d28df8682dc14fdd56cbeb589bc99385097a5ee6cb93b4a51bf8c02e9b
+    .claude/skills/resolving-pr-reviews/references/replies.md: sha256:9e492022f2aa2389614358d37a29adbaacb2644160e12c57227f02fd39a32001
+    .claude/skills/resolving-pr-reviews/references/watching.md: sha256:51fc06c6e5199d34171ce825282554fce1a6a4faa543e146ba27ac2df5225878
+    .claude/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb: sha256:8c6beaba993368d7953ea6fb1d92d9fd6e7b069054deff2d98eaad864f41b764
+    .claude/skills/resolving-pr-reviews/scripts/wait-copilot.sh: sha256:07a007a05b8ea4d032049a48c01f99c652b6ad56f847efbb8b50d09eed81e212
+    .claude/skills/resolving-pr-reviews/scripts/watch-reviews.sh: sha256:aebc523e970d3960979a32d3aac5bfc8c613de38d2476ee9d403b2cbaf2e93df
+    .claude/skills/reviewing-git-diffs/SKILL.md: sha256:ed47233f04aaa8f399876d04838291e5b9156b61b6921253362240de2d22ff44
     .claude/skills/reviewing-git-diffs/scripts/snapshot.sh: sha256:53af0f4be563a48423831dc37366d0019c08ee794f96b6933d376741abecf218
     .claude/skills/reviewing-pull-requests/SKILL.md: sha256:8acaa8bb427f723e2e9b4f7e8b191c09d0715217fc78eb090f7ae4e899a50bda
     .claude/skills/reviewing-pull-requests/references/guidelines/backend.md: sha256:8623e13a1ec2ecef86cdd024e85cccf0b1d006b413075bb288d2a58e5224baa0
@@ -1041,15 +1069,15 @@ dependencies:
     .claude/skills/reviewing-pull-requests/references/pr-content.md: sha256:b29cefc7f62337a3c6d2872f5080d2dcf6154a4638ead8009084640bfced5726
     .claude/skills/reviewing-pull-requests/references/viewpoints.md: sha256:208291667a894e0f30e4c635f584dbe702dba72f9dcb3ed495c4bc33876891ae
     .claude/skills/reviewing-pull-requests/schemas/findings.json: sha256:9d488b047b22a4d9e193b0ad13fcce448cc1b9c6c7db10ea1f03413bd72bf191
-    .claude/skills/running-dev-flow/SKILL.md: sha256:175c293dacffc91f35c90e692e196e571b8d135ad21a9dac8e16fe846155b52e
-    .claude/skills/stacking-pull-requests/SKILL.md: sha256:ccb0692ee20435a5c693145a3dd58a11c1086775324d7fa6f581e67749894dd0
+    .claude/skills/running-dev-flow/SKILL.md: sha256:dfe33c1ddf7bd6e69a62d41a9dcc4eafb96104ad747c031e438d4f4aa035788c
+    .claude/skills/stacking-pull-requests/SKILL.md: sha256:67871bcb3b36905038cc7878eb777ba62b2fdeedbf5f23d3f8ba05eea37f8d60
     .claude/skills/tuning-japanese-prompts/SKILL.md: sha256:17391b5e5d9384bc24d4402aa573d7ebabd0c8f70f4cdf075abbebb60d029331
     .claude/skills/uploading-pr-media/SKILL.md: sha256:e5461f312f407c70ac3d823cb706eacb0d893bcc376e13152027c670c8d517b5
     .claude/skills/writing-code-comments/SKILL.md: sha256:059b1e249fdd35b7f19c36ee9d832ffa12da061ad330e793a2eb27e48499d52d
     .claude/skills/writing-explainer-pages/SKILL.md: sha256:9cf2213af19f860e9c1b3ec0b90a2b67b0254552c0ad607bae95f3f536401c72
     .claude/skills/writing-notion-docs/SKILL.md: sha256:94260d0e4ac9704ccd362016bcb8182e294479401282442061ad895217aeee38
     .claude/skills/writing-slack-messages/SKILL.md: sha256:ea2bc5b8f60d4ac65d788cf94b1a28624f195755c2cd52c4ef9470d254b2e3b1
-  content_hash: sha256:3b1756e6c443eb54884721104640fb4d4232203d406fd37961c38dded390e5e3
+  content_hash: sha256:87afb80c7f335e9c12e3e306c4ec1efa1cd1d644ec1d1ebdb893002bd7363399
 - repo_url: mattpocock/skills
   name: mattpocock-skills
   host: github.com
@@ -1385,7 +1413,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:097ab2b12f5d06b55b016968ddb63b3613f7721edb746a96318d81130ab023cc
+  content_hash: sha256:cdc8a2e593da8dbf177750b4ed98e5e8bdb29aa01b9899db25a906f3b45cd3a5
 - kind: project-relative
   target: claude
   value: .claude/skills/checking-library-updates
@@ -1448,7 +1476,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:707a441b6cc6cc833842109024b7b62bee216ca1ad166c067292e7700fef7507
+  content_hash: sha256:52d23dba899b8d818b127e40a53e6144faf3d7734b900ea23a330c83010eb14d
 - kind: project-relative
   target: claude
   value: .claude/skills/committing-git-changes/references/diagrams.md
@@ -1493,7 +1521,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:0c32f8d386b11f586e3991591ebe2f1c5465797c6a03cde0f0a124f72a5649c7
+  content_hash: sha256:15e2b775fefc0155ee7d2bbd1de3ba092bd6c2f4e7bddfc5ba3c9482262f6020
 - kind: project-relative
   target: claude
   value: .claude/skills/committing-git-changes/scripts/gitmojis.json
@@ -1520,7 +1548,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:be35b1edcd1dc8f01e3332d8449562ff06dbbc6dd446c30e95972708b99c6d07
+  content_hash: sha256:c7733d5ba8ba8c30ac1be540dcca6ab72bcef5dd15a63d2a66e9d02622f1f8ac
 - kind: project-relative
   target: claude
   value: .claude/skills/creating-pull-requests
@@ -1538,7 +1566,34 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:c0ca8dacdabc36a4d413d0dbb254a2b532ae6034897b1e1c90acca80c3ad8c9e
+  content_hash: sha256:7cb2dc9ef06e5f102234cd9bf395b527e4919bf8debd17c038ba103573347aba
+- kind: project-relative
+  target: claude
+  value: .claude/skills/creating-pull-requests/scripts/base-branch.sh
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:1276c32fd75b2bca485009b1c20cc34653fedae45acd1121655ba93145ae527a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/creating-verify-skills
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/creating-verify-skills/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:af5f74812e8405c195c71e6bf4146ad562a4c0a08037d9fac0199ce67c941906
 - kind: project-relative
   target: claude
   value: .claude/skills/deploy-checklist
@@ -1559,6 +1614,24 @@ deployments:
   content_hash: sha256:85ca53dc471970e3e12c36ec814ebf5f6cb9419016c55adb05ff34789bae3be9
 - kind: project-relative
   target: claude
+  value: .claude/skills/designing-changes
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/designing-changes/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:91ea9ae9253412a5e6283bb8315c2f7b2a89535eaccb29f9c90da10e4e8755d8
+- kind: project-relative
+  target: claude
   value: .claude/skills/dispatching-tasks
   runtime: null
   scope: project
@@ -1574,7 +1647,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:042aba5246774505e0ad994fc150dc86b0600fb691c5815866986439fc24854d
+  content_hash: sha256:996d027ba79801fce59020ee7d0277535dfa653ef235d8434d67401be7826ea8
 - kind: project-relative
   target: claude
   value: .claude/skills/domain-modeling
@@ -1638,24 +1711,6 @@ deployments:
   - vercel-labs/skills
   active_owner: vercel-labs/skills
   content_hash: sha256:c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/following-repo-conventions
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/following-repo-conventions/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: sha256:dc60306d2b760a6010fbfe3bba65c399b7de8b39a2a74986dd5dfbf20fa0d13d
 - kind: project-relative
   target: claude
   value: .claude/skills/frontend-design
@@ -1800,24 +1855,6 @@ deployments:
   - icchankun/skills
   active_owner: icchankun/skills
   content_hash: sha256:d77e7ea1613630c39cd43a9055adb6ab4592f87e7bacdf9166dd25aa001012c4
-- kind: project-relative
-  target: claude
-  value: .claude/skills/herdr-coding
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/herdr-coding/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: sha256:154a33a53a61a63fd548a6952b006dbe5a363f077637777060e88cea67a10136
 - kind: project-relative
   target: claude
   value: .claude/skills/herdr-core
@@ -3089,6 +3126,24 @@ deployments:
   content_hash: sha256:78b80afc94fcdc0177345d7cbd0abb83660f309a400266ff408325142db41b2c
 - kind: project-relative
   target: claude
+  value: .claude/skills/noting-repo-conventions
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/noting-repo-conventions/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:cf814e9da836c0359fc36735dd0d3f7412b27aaab2550a72e6ddfa3e9c1e3040
+- kind: project-relative
+  target: claude
   value: .claude/skills/notion-research-documentation
   runtime: null
   scope: project
@@ -3320,7 +3375,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:935fd497f9455ec9daf1659d65c19707b74734f28332e7a926f504d4caec64d3
+  content_hash: sha256:cc6200f00ce021e6a9c4cf71b8a9c465ca426b092f24f65aaea05065ce441e75
 - kind: project-relative
   target: claude
   value: .claude/skills/planning-manual-checks/references/viewpoints.md
@@ -3545,7 +3600,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:6cf8a486c133f5cf5f505b045fccd314a7a033346a55af51cd3bffb435b1af45
+  content_hash: sha256:198b9af4faceaaeedd085a9b6db2327b4174383e538b2d9dfeafcebed4eee20b
 - kind: project-relative
   target: claude
   value: .claude/skills/recording-browser-videos/references/browser.md
@@ -3554,7 +3609,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:3d66ca316dcb734df02d12e09bef15be7c86549fca5f381a18cbb6535a079f7c
+  content_hash: sha256:7eb82772a7eb38bbb5f50e86f00259871fb964baab1099918ab053c78dcf1a86
 - kind: project-relative
   target: claude
   value: .claude/skills/recording-browser-videos/scripts/decor.js
@@ -3572,7 +3627,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:83d83c71255c6fa42afcc0e0ed616d82fa23d1758c3ddec50293c52ad0f7cf5d
+  content_hash: sha256:8f2f548660f5709b1b80dd79bece05afbf062bc6c67216c65ef5af3578bc882a
 - kind: project-relative
   target: claude
   value: .claude/skills/recording-browser-videos/scripts/record-scenes.sh
@@ -3581,7 +3636,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:88186d8b38427130e3e207093db2dd93e1109a0a37efb392f4f1339e771d1b63
+  content_hash: sha256:5440dbea05540e4e71d76eb9ef12eac4f99770b7bc964fa29f949821dd6a124d
 - kind: project-relative
   target: claude
   value: .claude/skills/recording-manual-checks
@@ -3599,7 +3654,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:ad9431cac1fb8286a48faeed0e7fb440d190eb193d12f99fadefbf69c7d99202
+  content_hash: sha256:783041bf008837493ccfab79706fd30addfefb4331efad65e3c7fb5f4f96424e
 - kind: project-relative
   target: claude
   value: .claude/skills/resolving-pr-reviews
@@ -3617,7 +3672,16 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:d8ae8265312776f5dd56df177d78cc80341d38787464de4fd13146025e00e5b6
+  content_hash: sha256:c8a248d28df8682dc14fdd56cbeb589bc99385097a5ee6cb93b4a51bf8c02e9b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/resolving-pr-reviews/references/replies.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:9e492022f2aa2389614358d37a29adbaacb2644160e12c57227f02fd39a32001
 - kind: project-relative
   target: claude
   value: .claude/skills/resolving-pr-reviews/references/watching.md
@@ -3626,7 +3690,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:aa4221f46ecc51000a8d66e91dd4d4a12f006280bd8d8f76b5e0e3c863f90d65
+  content_hash: sha256:51fc06c6e5199d34171ce825282554fce1a6a4faa543e146ba27ac2df5225878
 - kind: project-relative
   target: claude
   value: .claude/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb
@@ -3635,7 +3699,25 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:89bf297bae877a59cdd5802665d28ed1c56c6587f14219ce59883e1b347f981d
+  content_hash: sha256:8c6beaba993368d7953ea6fb1d92d9fd6e7b069054deff2d98eaad864f41b764
+- kind: project-relative
+  target: claude
+  value: .claude/skills/resolving-pr-reviews/scripts/wait-copilot.sh
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:07a007a05b8ea4d032049a48c01f99c652b6ad56f847efbb8b50d09eed81e212
+- kind: project-relative
+  target: claude
+  value: .claude/skills/resolving-pr-reviews/scripts/watch-reviews.sh
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:aebc523e970d3960979a32d3aac5bfc8c613de38d2476ee9d403b2cbaf2e93df
 - kind: project-relative
   target: claude
   value: .claude/skills/reviewing-git-diffs
@@ -3653,7 +3735,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:dc7aa5dc296ce0288691e9866be74ef3b7d24396781742055bb463cb6fc2c8f0
+  content_hash: sha256:ed47233f04aaa8f399876d04838291e5b9156b61b6921253362240de2d22ff44
 - kind: project-relative
   target: claude
   value: .claude/skills/reviewing-git-diffs/scripts/snapshot.sh
@@ -3761,7 +3843,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:175c293dacffc91f35c90e692e196e571b8d135ad21a9dac8e16fe846155b52e
+  content_hash: sha256:dfe33c1ddf7bd6e69a62d41a9dcc4eafb96104ad747c031e438d4f4aa035788c
 - kind: project-relative
   target: claude
   value: .claude/skills/session-report
@@ -3815,7 +3897,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:ccb0692ee20435a5c693145a3dd58a11c1086775324d7fa6f581e67749894dd0
+  content_hash: sha256:67871bcb3b36905038cc7878eb777ba62b2fdeedbf5f23d3f8ba05eea37f8d60
 - kind: project-relative
   target: claude
   value: .claude/skills/system-design
@@ -4040,7 +4122,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:097ab2b12f5d06b55b016968ddb63b3613f7721edb746a96318d81130ab023cc
+  content_hash: sha256:cdc8a2e593da8dbf177750b4ed98e5e8bdb29aa01b9899db25a906f3b45cd3a5
 - kind: project-relative
   target: legacy
   value: .agents/skills/checking-library-updates
@@ -4103,7 +4185,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:707a441b6cc6cc833842109024b7b62bee216ca1ad166c067292e7700fef7507
+  content_hash: sha256:52d23dba899b8d818b127e40a53e6144faf3d7734b900ea23a330c83010eb14d
 - kind: project-relative
   target: legacy
   value: .agents/skills/committing-git-changes/references/diagrams.md
@@ -4148,7 +4230,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:0c32f8d386b11f586e3991591ebe2f1c5465797c6a03cde0f0a124f72a5649c7
+  content_hash: sha256:15e2b775fefc0155ee7d2bbd1de3ba092bd6c2f4e7bddfc5ba3c9482262f6020
 - kind: project-relative
   target: legacy
   value: .agents/skills/committing-git-changes/scripts/gitmojis.json
@@ -4175,7 +4257,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:be35b1edcd1dc8f01e3332d8449562ff06dbbc6dd446c30e95972708b99c6d07
+  content_hash: sha256:c7733d5ba8ba8c30ac1be540dcca6ab72bcef5dd15a63d2a66e9d02622f1f8ac
 - kind: project-relative
   target: legacy
   value: .agents/skills/creating-pull-requests
@@ -4193,7 +4275,34 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:c0ca8dacdabc36a4d413d0dbb254a2b532ae6034897b1e1c90acca80c3ad8c9e
+  content_hash: sha256:7cb2dc9ef06e5f102234cd9bf395b527e4919bf8debd17c038ba103573347aba
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/creating-pull-requests/scripts/base-branch.sh
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:1276c32fd75b2bca485009b1c20cc34653fedae45acd1121655ba93145ae527a
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/creating-verify-skills
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/creating-verify-skills/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:af5f74812e8405c195c71e6bf4146ad562a4c0a08037d9fac0199ce67c941906
 - kind: project-relative
   target: legacy
   value: .agents/skills/deploy-checklist
@@ -4214,6 +4323,24 @@ deployments:
   content_hash: sha256:85ca53dc471970e3e12c36ec814ebf5f6cb9419016c55adb05ff34789bae3be9
 - kind: project-relative
   target: legacy
+  value: .agents/skills/designing-changes
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/designing-changes/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:91ea9ae9253412a5e6283bb8315c2f7b2a89535eaccb29f9c90da10e4e8755d8
+- kind: project-relative
+  target: legacy
   value: .agents/skills/dispatching-tasks
   runtime: null
   scope: project
@@ -4229,7 +4356,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:042aba5246774505e0ad994fc150dc86b0600fb691c5815866986439fc24854d
+  content_hash: sha256:996d027ba79801fce59020ee7d0277535dfa653ef235d8434d67401be7826ea8
 - kind: project-relative
   target: legacy
   value: .agents/skills/domain-modeling
@@ -5762,6 +5889,24 @@ deployments:
   content_hash: sha256:78b80afc94fcdc0177345d7cbd0abb83660f309a400266ff408325142db41b2c
 - kind: project-relative
   target: legacy
+  value: .agents/skills/noting-repo-conventions
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/noting-repo-conventions/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:cf814e9da836c0359fc36735dd0d3f7412b27aaab2550a72e6ddfa3e9c1e3040
+- kind: project-relative
+  target: legacy
   value: .agents/skills/notion-research-documentation
   runtime: null
   scope: project
@@ -5993,7 +6138,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:935fd497f9455ec9daf1659d65c19707b74734f28332e7a926f504d4caec64d3
+  content_hash: sha256:cc6200f00ce021e6a9c4cf71b8a9c465ca426b092f24f65aaea05065ce441e75
 - kind: project-relative
   target: legacy
   value: .agents/skills/planning-manual-checks/references/viewpoints.md
@@ -6218,7 +6363,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:6cf8a486c133f5cf5f505b045fccd314a7a033346a55af51cd3bffb435b1af45
+  content_hash: sha256:198b9af4faceaaeedd085a9b6db2327b4174383e538b2d9dfeafcebed4eee20b
 - kind: project-relative
   target: legacy
   value: .agents/skills/recording-browser-videos/references/browser.md
@@ -6227,7 +6372,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:3d66ca316dcb734df02d12e09bef15be7c86549fca5f381a18cbb6535a079f7c
+  content_hash: sha256:7eb82772a7eb38bbb5f50e86f00259871fb964baab1099918ab053c78dcf1a86
 - kind: project-relative
   target: legacy
   value: .agents/skills/recording-browser-videos/scripts/decor.js
@@ -6245,7 +6390,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:83d83c71255c6fa42afcc0e0ed616d82fa23d1758c3ddec50293c52ad0f7cf5d
+  content_hash: sha256:8f2f548660f5709b1b80dd79bece05afbf062bc6c67216c65ef5af3578bc882a
 - kind: project-relative
   target: legacy
   value: .agents/skills/recording-browser-videos/scripts/record-scenes.sh
@@ -6254,7 +6399,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:88186d8b38427130e3e207093db2dd93e1109a0a37efb392f4f1339e771d1b63
+  content_hash: sha256:5440dbea05540e4e71d76eb9ef12eac4f99770b7bc964fa29f949821dd6a124d
 - kind: project-relative
   target: legacy
   value: .agents/skills/recording-manual-checks
@@ -6272,7 +6417,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:ad9431cac1fb8286a48faeed0e7fb440d190eb193d12f99fadefbf69c7d99202
+  content_hash: sha256:783041bf008837493ccfab79706fd30addfefb4331efad65e3c7fb5f4f96424e
 - kind: project-relative
   target: legacy
   value: .agents/skills/resolving-pr-reviews
@@ -6290,7 +6435,16 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:d8ae8265312776f5dd56df177d78cc80341d38787464de4fd13146025e00e5b6
+  content_hash: sha256:c8a248d28df8682dc14fdd56cbeb589bc99385097a5ee6cb93b4a51bf8c02e9b
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/resolving-pr-reviews/references/replies.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:9e492022f2aa2389614358d37a29adbaacb2644160e12c57227f02fd39a32001
 - kind: project-relative
   target: legacy
   value: .agents/skills/resolving-pr-reviews/references/watching.md
@@ -6299,7 +6453,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:aa4221f46ecc51000a8d66e91dd4d4a12f006280bd8d8f76b5e0e3c863f90d65
+  content_hash: sha256:51fc06c6e5199d34171ce825282554fce1a6a4faa543e146ba27ac2df5225878
 - kind: project-relative
   target: legacy
   value: .agents/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb
@@ -6308,7 +6462,25 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:89bf297bae877a59cdd5802665d28ed1c56c6587f14219ce59883e1b347f981d
+  content_hash: sha256:8c6beaba993368d7953ea6fb1d92d9fd6e7b069054deff2d98eaad864f41b764
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/resolving-pr-reviews/scripts/wait-copilot.sh
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:07a007a05b8ea4d032049a48c01f99c652b6ad56f847efbb8b50d09eed81e212
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/resolving-pr-reviews/scripts/watch-reviews.sh
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:aebc523e970d3960979a32d3aac5bfc8c613de38d2476ee9d403b2cbaf2e93df
 - kind: project-relative
   target: legacy
   value: .agents/skills/reviewing-git-diffs
@@ -6326,7 +6498,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:dc7aa5dc296ce0288691e9866be74ef3b7d24396781742055bb463cb6fc2c8f0
+  content_hash: sha256:ed47233f04aaa8f399876d04838291e5b9156b61b6921253362240de2d22ff44
 - kind: project-relative
   target: legacy
   value: .agents/skills/reviewing-git-diffs/scripts/snapshot.sh
@@ -6470,7 +6642,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:175c293dacffc91f35c90e692e196e571b8d135ad21a9dac8e16fe846155b52e
+  content_hash: sha256:dfe33c1ddf7bd6e69a62d41a9dcc4eafb96104ad747c031e438d4f4aa035788c
 - kind: project-relative
   target: legacy
   value: .agents/skills/session-report
@@ -6524,7 +6696,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:ccb0692ee20435a5c693145a3dd58a11c1086775324d7fa6f581e67749894dd0
+  content_hash: sha256:67871bcb3b36905038cc7878eb777ba62b2fdeedbf5f23d3f8ba05eea37f8d60
 - kind: project-relative
   target: legacy
   value: .agents/skills/system-design
