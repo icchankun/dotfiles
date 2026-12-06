@@ -14,6 +14,8 @@
 	copy = /.env
 	copy = /.envrc
 	copy = /.vscode
+	# コミットしない verify skill を、メインの worktree から写す
+	copy = /.claude/skills/verify
 [checkout]
 	workers = 0
 [hook "betterleaks"]
