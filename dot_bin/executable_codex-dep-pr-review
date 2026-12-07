@@ -56,7 +56,6 @@ readonly FOOTER='🤖 Generated with [Codex](https://openai.com/codex)'
 readonly STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/codex-pr-review"
 readonly CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/codex-pr-review"
 readonly CONFIG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/codex-pr-review/config.json"
-readonly SHADOW_LOG="$STATE_DIR/deps-shadow.tsv"
 
 readonly BOTS='^(renovate|dependabot)\[bot\]$'
 readonly DEP_FILES='(^|/)(Gemfile|Gemfile\.lock|[^/]+\.gemspec|package\.json|package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml)$'
@@ -402,10 +401,6 @@ main() {
     result "$verdict"
     exit 0
   fi
-
-  mkdir -p "$(dirname "$SHADOW_LOG")"
-  printf '%s\t%s#%s\t%s\t%s\t%s\n' "$(date '+%F %T')" "$repo" "$number" "$head" "$verdict" \
-    "$(jq -r '.reasons | join(" / ")' "$run/verdict.json")" >>"$SHADOW_LOG"
 
   if [ "$verdict" = ok ]; then
     build_review "依存更新を確かめました。approve します。"

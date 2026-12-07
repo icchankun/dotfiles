@@ -18,6 +18,8 @@
 #     拾い、閉じるまで追い続ける。レビューを投稿すると GitHub は依頼を消すが、その
 #     あとのラウンドも見る必要があるため。)
 #   - 自分が作成した open で draft でない PR も、同じ一覧に足す。
+#   - Renovate と Dependabot の PR は外す。依存更新として codex-dep-pr-review が
+#     見るので、両方に流すと1つの PR に結論の違うレビューが2つ付く。
 #   - リリースの PR は外す。それぞれの PR でレビュー済みの変更をまとめたもの
 #     なので、もう一度レビューしても Codex の利用枠を使うだけなので。ベースの
 #     ブランチでは決めない（すべての PR を main に出すリポジトリもある）。
@@ -29,9 +31,6 @@
 #   - それらのリポジトリの Renovate と Dependabot の依存更新を codex-dep-pr-review で
 #     レビューする。1回に MAX_DEP_PRS 件まで。approve は codex-dep-pr-review が
 #     行い、merge は人がする。
-#   - Once a week, runs codex-dep-report to compare those verdicts with what I
-#     did, and notifies the summary. (週に1回、codex-dep-report でその判定と自分の
-#     判断を比べ、要約を知らせる。)
 #   - 知らせるのは自分が要るものだけ。人に任された PR と依存更新（理由はそれぞれの
 #     スクリプトが出す）、失敗、一時停止。approve したものは知らせない。同じものは1回だけ知らせる。失敗は1日1回。
 
@@ -159,18 +158,6 @@ check_dependency_updates() {
   done 3< <(dep_pull_requests)
 }
 
-# On the first run of each week from Monday, compare the dependency verdicts with
-# what I did, and say how they compare. (週の最初の回（月曜から）に、依存更新の
-# 判定と自分の判断を比べ、その結果を知らせる。)
-weekly_report() {
-  local week
-  week=$(date +%G-W%V)
-  [ "$(cat "$STATE_DIR/report-week" 2>/dev/null)" != "$week" ] || return 0
-  [ -s "$STATE_DIR/deps-shadow.tsv" ] || return 0
-  codex-dep-report --notify || { log "codex-dep-report failed"; return 0; }
-  printf '%s\n' "$week" >"$STATE_DIR/report-week"
-}
-
 take_lock() {
   local legacy_pid
   legacy_pid=$(cat "$STATE_DIR/watch.lock/pid" 2>/dev/null || true)
@@ -210,11 +197,14 @@ main() {
     [ "$used" -lt "$MAX_PRS" ] || { log "used Codex on $MAX_PRS pull requests; the rest wait"; break; }
 
     repo="${pr%%#*}" number="${pr##*#}"
-    state=$(gh pr view "$number" -R "$repo" --json state,isDraft,title,headRefName,labels |
-      jq -r "def release: $RELEASE_JQ;"' if .state != "OPEN" then "closed" elif release then "release" elif .isDraft then "draft" else "open" end') ||
+    state=$(gh pr view "$number" -R "$repo" --json state,isDraft,title,headRefName,labels,author |
+      jq -r "def release: $RELEASE_JQ;"'
+        def dependency: (.author.login // "") | test("^(app/)?(renovate|dependabot)(\\[bot\\])?$");
+        if .state != "OPEN" then "closed" elif dependency then "dependency" elif release then "release" elif .isDraft then "draft" else "open" end') ||
       { log "$pr: could not read"; continue; }
     case "$state" in
       closed) untrack "$pr"; log "$pr: closed; no longer followed"; continue ;;
+      dependency) untrack "$pr"; log "$pr: a dependency update; left to codex-dep-pr-review"; continue ;;
       release) untrack "$pr"; log "$pr: a release pull request; not reviewed"; continue ;;
       draft) continue ;;
     esac
@@ -235,7 +225,6 @@ main() {
   done 3< <(cat "$TRACKED")
 
   check_dependency_updates || true
-  weekly_report
 }
 
 main "$@"
