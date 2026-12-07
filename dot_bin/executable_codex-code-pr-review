@@ -135,8 +135,8 @@ require_environment() {
   [ -n "$skill_root" ] || die "reviewing-pull-requests is not installed (apm install -g)"
   [ -f "$skill_root/checking-review-findings/SKILL.md" ] || die "checking-review-findings is not installed (apm install -g)"
   schema="$skill_root/reviewing-pull-requests/schemas/findings.json"
-  ci_schema="$skill_root/reviewing-pull-requests/schemas/ci.json"
-  [ -f "$ci_schema" ] || die "reviewing-pull-requests is out of date (apm install -g)"
+  ci_schema="$skill_root/checking-review-findings/schemas/ci.json"
+  [ -f "$ci_schema" ] || die "checking-review-findings is out of date (apm install -g)"
 }
 
 result() {
