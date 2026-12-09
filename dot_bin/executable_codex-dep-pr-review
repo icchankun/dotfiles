@@ -40,8 +40,9 @@
 #   - Codex は ~/.codex/config.toml の権限プロファイル dotfiles-readonly で動く。
 #     読むだけで、GitHub の権限も持たない。投稿・approve・approve の取り消しは
 #     このスクリプトだけが行う。
-#   - pending の待機除外は ~/.config/codex-pr-review/config.json の skip_pending_checks で指定する。
-#     失敗・キャンセルは除外しない。
+#   - 結果を見ない check は ~/.config/codex-pr-review/config.json の ignore_checks に
+#     {"owner/repo": ["check の名前"]} の形で指定する。"*" は全リポジトリに効く。
+#     落ちても動いている途中でも CI の判定から外し、advisor にも渡さない。
 
 set -euo pipefail
 
@@ -155,24 +156,25 @@ dismiss_my_approvals() {
   else echo "⚠️ 前の head に出した approve を取り消せませんでした。自分で取り消してください。"; fi
 }
 
+ignored_checks() {
+  [ -e "$CONFIG_FILE" ] || { printf '[]\n'; return; }
+  jq -ces --arg repo "$repo" '
+    if length == 1 and (.[0] | type) == "object" then .[0].ignore_checks // {} else error("invalid config") end |
+    if type == "object" and all(.[]; type == "array" and all(.[]; type == "string"))
+    then (.["*"] // []) + (.[$repo] // []) else error("invalid ignore_checks") end' "$CONFIG_FILE"
+}
+
 ci_state() {
-  local checks skipped='[]'
-  if [ -e "$CONFIG_FILE" ]; then
-    skipped=$(jq -ces '
-      if length == 1 and (.[0] | type) == "object" and (.[0].skip_pending_checks | type) == "array"
-        and all(.[0].skip_pending_checks[]; type == "string")
-      then .[0].skip_pending_checks else error("invalid skip_pending_checks") end' "$CONFIG_FILE") || {
-      printf 'unknown\n'
-      return
-    }
-  fi
+  local checks ignored
+  ignored=$(ignored_checks) || { printf 'unknown\n'; return; }
   checks=$(gh pr checks "$number" -R "$repo" --json name,bucket 2>/dev/null) || true
-  jq -ers --argjson skipped "$skipped" '
+  jq -ers --argjson ignored "$ignored" '
     if length != 1 then error("invalid response") else .[0] end |
     if type != "array" then error("invalid checks")
     elif any(.[]; (.name | type) != "string" or (.bucket | IN("pass", "fail", "pending", "skipping", "cancel") | not)) then error("invalid check")
-    elif any(.[]; .bucket == "fail" or .bucket == "cancel") then "fail"
-    elif any(.[]; .bucket == "pending" and (.name as $name | $skipped | index($name) == null)) then "pending"
+    else [.[] | select(.name as $name | $ignored | index($name) == null)] end |
+    if any(.[]; .bucket == "fail" or .bucket == "cancel") then "fail"
+    elif any(.[]; .bucket == "pending") then "pending"
     else "pass" end' <<<"$checks" 2>/dev/null || printf 'unknown\n'
 }
 
