@@ -380,7 +380,7 @@ review() {
     effort=$LATER_REVIEWER_EFFORT advisor_effort=$LATER_ADVISOR_EFFORT
   fi
   run_codex reviewer "$REVIEWER_MODEL" "$effort" "$schema" '.findings | type == "array"' \
-    "\$reviewing-pull-requests を使って PR をレビューしてください。ラウンド: ${round}。入力のディレクトリ: $run/input。must・should に加え、nit・ask の観点も毎回確認してください。nit は、誤読を防ぐ命名、重複や不要な処理の削減、テストの意図の明確化など、具体的な利点のある任意の改善を積極的に挙げてください。ask は、コード・PR 本文・会話では分からず、回答が仕様や設計の判断に影響する確認事項を挙げてください。各指摘にコードの根拠と改善の利点、または確認したい判断を示してください。件数のノルマはなく、単なる好み・lint で分かるもの・既出の指摘は不要です。"
+    "\$reviewing-pull-requests を使って PR をレビューしてください。ラウンド: ${round}。入力のディレクトリ: $run/input。must・should に加え、nit・ask の観点も毎回確認してください。nit は、誤読を防ぐ命名、重複や不要な処理の削減など、具体的な利点のある任意の改善を積極的に挙げてください。テストの指摘は should 以上のときだけ挙げてください。ask は、コード・PR 本文・会話では分からず、回答が仕様や設計の判断に影響する確認事項を挙げてください。各指摘にコードの根拠と改善の利点、または確認したい判断を示してください。件数のノルマはなく、単なる好み・lint で分かるもの・既出の指摘は不要です。"
   # 確かめるものがない。今回の指摘も持ち越しもなければ、advisor は reviewer の JSON を
   # そのまま返すだけなので動かさない。
   if jq -e '.findings | length == 0' "$run/reviewer.json" >/dev/null && [ "$(jq length <<<"$open")" -eq 0 ]; then
@@ -388,7 +388,7 @@ review() {
     return
   fi
   run_codex advisor "$ADVISOR_MODEL" "$advisor_effort" "$schema" '.findings | type == "array"' \
-    "\$checking-review-findings を使って指摘を確かめてください。ラウンド: ${round}。入力のディレクトリ: ${run}/input。reviewer が返した JSON: $run/reviewer.json。nit・ask は、不具合ではないことや対応が任意であることだけを理由に落とさないでください。コードの根拠と具体的な改善の利点がある nit、コード・PR 本文・会話では解決せず回答が仕様や設計の判断に影響する ask は残してください。単なる好み、根拠の誤り、lint で分かるもの、既出の指摘は落としてください。残すために must・should へ格上げしないでください。"
+    "\$checking-review-findings を使って指摘を確かめてください。ラウンド: ${round}。入力のディレクトリ: ${run}/input。reviewer が返した JSON: $run/reviewer.json。nit・ask は、不具合ではないことや対応が任意であることだけを理由に落とさないでください。コードの根拠と具体的な改善の利点がある nit、コード・PR 本文・会話では解決せず回答が仕様や設計の判断に影響する ask は残してください。単なる好み、根拠の誤り、lint で分かるもの、既出の指摘、テストについての nit は落としてください。残すために must・should へ格上げしないでください。"
 }
 
 # 差分の hunk の外を指す指摘は行を外す。GitHub はそこにインラインのコメントを付け
@@ -471,7 +471,7 @@ build_review() {
         commit_id: $head,
         body: ($body | join("\n")),
         closings: {
-          ready: ("[must] / [should] の指摘は" + (if $round == 1 then "無く" else "残っておらず" end) + "、CI も通っています。" + $nit),
+          ready: ("[must] / [should] の指摘は" + (if $round == 1 then "無く" else "残っておらず" end) + "、CI も通っているので approve します。" + $nit),
           ci_waived: ("[must] / [should] の指摘は残っていません。" + $nit),
           comment: ($blocking + if $author == $me then " の対応をお願いします。" else " が直れば approve します。" end)
         },
