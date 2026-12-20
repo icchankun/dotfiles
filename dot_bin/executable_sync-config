@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+# dotfiles を origin の最新にして、設定と skill を入れ直す。
+#
+# 使い方:
+#   sync-config
+
+set -euo pipefail
+
+chezmoi update
+
+apm install -g
