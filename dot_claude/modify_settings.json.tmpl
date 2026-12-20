@@ -139,7 +139,8 @@ MANAGED = json.loads(r"""
   "inputNeededNotifEnabled": true,
   "cleanupPeriodDays": 14,
   "skipWorkflowUsageWarning": true,
-  "syncClaudeAiPlugins": false
+  "syncClaudeAiPlugins": false,
+  "autoCompactWindow": 200000
 }
 """)
 
@@ -158,6 +159,8 @@ def bash(commands):
 
 secrets = AGENTS["secrets"]
 MANAGED["model"] = AGENTS["models"]["claude"]["heavy"]
+# モデルを指定せずに呼んだサブエージェントは親と同じ重いモデルで動く。skill が任せる作業は標準のモデルで足りる
+MANAGED["env"]["CLAUDE_CODE_SUBAGENT_MODEL"] = AGENTS["models"]["claude"]["standard"]
 MANAGED["permissions"]["allow"] = [
     "WebSearch",
     *bash(AGENTS["commands"]["allow"]),
