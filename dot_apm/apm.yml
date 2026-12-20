@@ -31,44 +31,18 @@ dependencies:
       ref: a80e4c9d12d607631249d4d7d059f835d4b2f13a # v1.7.4
       skills:
         - find-skills
-    # 作業の依頼を整える。/prompt-master で呼ぶ
-    - git: nidhinjs/prompt-master
-      ref: 49b3a72469b1e7287d66387004ccfcca90e5968a # v1.8.2
     # 日本語の文章の推敲。自作の日本語を直す skill の代わりに使う
     - git: nanaism/yomiyasu
       ref: db78b9bc5e868549b517a037df7a4d1c93edac23 # v3.1.0
       path: skills/yomiyasu
-    # 図や表を HTML のページにする。skills/visual-explainer は plugins/visual-explainer へのリンクなので、実体のほうを指す
-    - git: nicobailon/visual-explainer
-      ref: 9d5f880b7e8e0a9a80c890b8e1bb6918b68481ad # v0.15.0
-      path: plugins/visual-explainer
     # AI が作ったように見える UI を直す。作るときの方向付けは frontend-design に任せる
     - git: heydamir/unslop
       ref: 620163eedb3529d9cd23a3994ed8d287d06f760d
       path: skills/unslop
-    # Notion の複数のページを調べて、出典つきの文書にまとめる。書き込む前の確認は shared.md の決まりに従わせる
-    - git: openai/skills
-      ref: 77963424cd7687fd52e5fcfdd3f08d826ab9b1ab
-      path: skills/.curated/notion-research-documentation
-    # grill-with-docs が grilling と domain-modeling を呼ぶので、まとめて入れる
     - git: mattpocock/skills
       ref: 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d
       skills:
         - grilling
-        - grill-with-docs
-        - domain-modeling
-        - to-questionnaire
-    # 実装の前の設計と、出す前の確認。ほかの engineering の skill は手持ちの skill とかぶるので入れない。
-    # path: engineering で入れると plugin の .mcp.json（slack や github など8つ）まで入るので、skill を1つずつ指す
-    - git: anthropics/knowledge-work-plugins
-      ref: e050c2ec856373787143d7057663a6ebd1277df3
-      path: engineering/skills/testing-strategy
-    - git: anthropics/knowledge-work-plugins
-      ref: e050c2ec856373787143d7057663a6ebd1277df3
-      path: engineering/skills/deploy-checklist
-    - git: anthropics/knowledge-work-plugins
-      ref: e050c2ec856373787143d7057663a6ebd1277df3
-      path: engineering/skills/system-design
     - git: cursor/plugins
       ref: e46364b8be46000b7df0f260550cd712afbb8d36
       path: pstack
@@ -83,12 +57,6 @@ dependencies:
       ref: 57446951ad09cb8d9e7e4820f08dcba34c2d20a2
     - git: anthropics/claude-plugins-official
       path: plugins/frontend-design
-      ref: 57446951ad09cb8d9e7e4820f08dcba34c2d20a2
-    - git: anthropics/claude-plugins-official
-      path: plugins/project-artifact
-      ref: 57446951ad09cb8d9e7e4820f08dcba34c2d20a2
-    - git: anthropics/claude-plugins-official
-      path: plugins/session-report
       ref: 57446951ad09cb8d9e7e4820f08dcba34c2d20a2
   # AWS のドキュメントは deploy-on-aws plugin の awsknowledge で引く
   mcp: []

@@ -13,7 +13,7 @@ id_ecdsa
 apm_modules/
 node_modules/
 
-# grill-with-docs（domain-modeling）が作る用語集と ADR。仕事のリポジトリのコミットに入れない
+# 用語集と ADR。仕事のリポジトリのコミットに入れない
 GLOSSARY.md
 GLOSSARY-MAP.md
 **/docs/adr/

@@ -1,5 +1,5 @@
 lockfile_version: '1'
-generated_at: '2026-12-02T01:56:23.097001+00:00'
+generated_at: '2026-12-20T07:49:21.384279+00:00'
 apm_version: 0.31.0
 dependencies:
 - repo_url: anthropics/claude-plugins-official
@@ -38,112 +38,6 @@ dependencies:
     .claude/skills/frontend-design/LICENSE.txt: sha256:0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
     .claude/skills/frontend-design/SKILL.md: sha256:1608ea77fbb6fc30d13a97d12cfa8ebf31358d40f0dd97beed24829d6b3f45dd
   content_hash: sha256:de72f358260d07457ae909ef9771b80fa32ab027ea3d1ebd28b0e51ef1b22a6a
-- repo_url: anthropics/claude-plugins-official
-  name: project-artifact
-  host: github.com
-  resolved_commit: 57446951ad09cb8d9e7e4820f08dcba34c2d20a2
-  resolved_ref: 57446951ad09cb8d9e7e4820f08dcba34c2d20a2
-  version: '5744695'
-  virtual_path: plugins/project-artifact
-  is_virtual: true
-  package_type: skill_bundle
-  deployed_files:
-  - .agents/skills/project-artifact
-  - .agents/skills/project-artifact/SKILL.md
-  - .agents/skills/project-artifact/swe.md
-  - .agents/skills/project-artifact/template.html
-  - .claude/skills/project-artifact
-  - .claude/skills/project-artifact/SKILL.md
-  - .claude/skills/project-artifact/swe.md
-  - .claude/skills/project-artifact/template.html
-  deployed_file_hashes:
-    .agents/skills/project-artifact/SKILL.md: sha256:5417e25c920250af113b8e3fe7bf749be71a5d32769a0120e61cd4be8e0ff54f
-    .agents/skills/project-artifact/swe.md: sha256:396b7cfa9c99b78b44326cf4add4f7ac8e07d07d76c56697b84b44197c77b4ce
-    .agents/skills/project-artifact/template.html: sha256:467b8ec1ad799591e099012711e072352395c0b897029200661e852374be9764
-    .claude/skills/project-artifact/SKILL.md: sha256:5417e25c920250af113b8e3fe7bf749be71a5d32769a0120e61cd4be8e0ff54f
-    .claude/skills/project-artifact/swe.md: sha256:396b7cfa9c99b78b44326cf4add4f7ac8e07d07d76c56697b84b44197c77b4ce
-    .claude/skills/project-artifact/template.html: sha256:467b8ec1ad799591e099012711e072352395c0b897029200661e852374be9764
-  content_hash: sha256:d015b09b57dd6b018137d7ff3a4d81f6726e6273e48d05c371ac113105b7b7f5
-- repo_url: anthropics/claude-plugins-official
-  name: claude-plugins-official
-  host: github.com
-  resolved_commit: 57446951ad09cb8d9e7e4820f08dcba34c2d20a2
-  resolved_ref: 57446951ad09cb8d9e7e4820f08dcba34c2d20a2
-  version: unknown
-  virtual_path: plugins/session-report
-  is_virtual: true
-  package_type: skill_bundle
-  deployed_files:
-  - .agents/skills/session-report
-  - .agents/skills/session-report/SKILL.md
-  - .agents/skills/session-report/analyze-sessions.mjs
-  - .agents/skills/session-report/template.html
-  - .claude/skills/session-report
-  - .claude/skills/session-report/SKILL.md
-  - .claude/skills/session-report/analyze-sessions.mjs
-  - .claude/skills/session-report/template.html
-  deployed_file_hashes:
-    .agents/skills/session-report/SKILL.md: sha256:ef0fbc4259a41b7fd61b517fb1c9a95f02b83ea3c79ba0b3afbeee4942570397
-    .agents/skills/session-report/analyze-sessions.mjs: sha256:7e660e93b4089e9262c822f36f7233f55b77d2d6d7e19dd664596cd90c6331ea
-    .agents/skills/session-report/template.html: sha256:b2981488f8e9eeadb305330e8f6ddf795b0360d756a7f1f175f8320811202fc3
-    .claude/skills/session-report/SKILL.md: sha256:ef0fbc4259a41b7fd61b517fb1c9a95f02b83ea3c79ba0b3afbeee4942570397
-    .claude/skills/session-report/analyze-sessions.mjs: sha256:7e660e93b4089e9262c822f36f7233f55b77d2d6d7e19dd664596cd90c6331ea
-    .claude/skills/session-report/template.html: sha256:b2981488f8e9eeadb305330e8f6ddf795b0360d756a7f1f175f8320811202fc3
-  content_hash: sha256:4c0724cd997c628a9cb2ef09101e78b44a2d58ee22d35f85b1445a37162b8311
-- repo_url: anthropics/knowledge-work-plugins
-  name: deploy-checklist
-  host: github.com
-  resolved_commit: e050c2ec856373787143d7057663a6ebd1277df3
-  resolved_ref: e050c2ec856373787143d7057663a6ebd1277df3
-  version: unknown
-  virtual_path: engineering/skills/deploy-checklist
-  is_virtual: true
-  package_type: claude_skill
-  deployed_files:
-  - .agents/skills/deploy-checklist
-  - .agents/skills/deploy-checklist/SKILL.md
-  - .claude/skills/deploy-checklist
-  - .claude/skills/deploy-checklist/SKILL.md
-  deployed_file_hashes:
-    .agents/skills/deploy-checklist/SKILL.md: sha256:85ca53dc471970e3e12c36ec814ebf5f6cb9419016c55adb05ff34789bae3be9
-    .claude/skills/deploy-checklist/SKILL.md: sha256:85ca53dc471970e3e12c36ec814ebf5f6cb9419016c55adb05ff34789bae3be9
-  content_hash: sha256:7d123150a37b0010cf7158de6ddd64863ec64e7af08ed4e58a54decca9911006
-- repo_url: anthropics/knowledge-work-plugins
-  name: system-design
-  host: github.com
-  resolved_commit: e050c2ec856373787143d7057663a6ebd1277df3
-  resolved_ref: e050c2ec856373787143d7057663a6ebd1277df3
-  version: unknown
-  virtual_path: engineering/skills/system-design
-  is_virtual: true
-  package_type: claude_skill
-  deployed_files:
-  - .agents/skills/system-design
-  - .agents/skills/system-design/SKILL.md
-  - .claude/skills/system-design
-  - .claude/skills/system-design/SKILL.md
-  deployed_file_hashes:
-    .agents/skills/system-design/SKILL.md: sha256:8f28eca99f2208872fc2483fcc93326b628f4f73116e91309a95e05da86a0ab5
-    .claude/skills/system-design/SKILL.md: sha256:8f28eca99f2208872fc2483fcc93326b628f4f73116e91309a95e05da86a0ab5
-  content_hash: sha256:5915b5f79ae74f20473c4922075b091f290374d26b26c927af9c767102424ac4
-- repo_url: anthropics/knowledge-work-plugins
-  name: testing-strategy
-  host: github.com
-  resolved_commit: e050c2ec856373787143d7057663a6ebd1277df3
-  resolved_ref: e050c2ec856373787143d7057663a6ebd1277df3
-  version: unknown
-  virtual_path: engineering/skills/testing-strategy
-  is_virtual: true
-  package_type: claude_skill
-  deployed_files:
-  - .agents/skills/testing-strategy
-  - .agents/skills/testing-strategy/SKILL.md
-  - .claude/skills/testing-strategy
-  - .claude/skills/testing-strategy/SKILL.md
-  deployed_file_hashes:
-    .agents/skills/testing-strategy/SKILL.md: sha256:5c5e95830754bbdd838213fa05fc8f07523f591fd558fd3c86031ffd479f7a9e
-    .claude/skills/testing-strategy/SKILL.md: sha256:5c5e95830754bbdd838213fa05fc8f07523f591fd558fd3c86031ffd479f7a9e
-  content_hash: sha256:2fe64e97a596e862cd946bb8cddbbf4e9f1e1f21ca817f586111a25af474d0f8
 - repo_url: cursor/plugins
   name: pstack
   host: github.com
@@ -801,18 +695,26 @@ dependencies:
 - repo_url: icchankun/skills
   name: icchankun-skills
   host: github.com
-  resolved_commit: 5ac616e5a78b3748017bfebd7edd91996d8801db
+  resolved_commit: 3c62d1994330b14fe2b84f33471cf65e00e4efc4
   resolved_ref: main
-  version: 5ac616e
+  version: 3c62d19
   package_type: marketplace_plugin
   deployed_files:
+  - .agents/skills/applying-review-viewpoints
+  - .agents/skills/applying-review-viewpoints/SKILL.md
+  - .agents/skills/applying-review-viewpoints/references/guidelines/backend.md
+  - .agents/skills/applying-review-viewpoints/references/guidelines/common.md
+  - .agents/skills/applying-review-viewpoints/references/guidelines/terraform.md
   - .agents/skills/capturing-screens
   - .agents/skills/capturing-screens/SKILL.md
+  - .agents/skills/checking-dependency-reviews
+  - .agents/skills/checking-dependency-reviews/SKILL.md
   - .agents/skills/checking-library-updates
   - .agents/skills/checking-library-updates/SKILL.md
   - .agents/skills/checking-library-updates/schemas/verdict.json
   - .agents/skills/checking-review-findings
   - .agents/skills/checking-review-findings/SKILL.md
+  - .agents/skills/checking-review-findings/schemas/ci.json
   - .agents/skills/committing-git-changes
   - .agents/skills/committing-git-changes/SKILL.md
   - .agents/skills/committing-git-changes/references/diagrams.md
@@ -825,16 +727,26 @@ dependencies:
   - .agents/skills/creating-git-branches/SKILL.md
   - .agents/skills/creating-pull-requests
   - .agents/skills/creating-pull-requests/SKILL.md
+  - .agents/skills/creating-pull-requests/scripts/base-branch.sh
+  - .agents/skills/creating-verify-skills
+  - .agents/skills/creating-verify-skills/SKILL.md
+  - .agents/skills/designing-changes
+  - .agents/skills/designing-changes/SKILL.md
   - .agents/skills/dispatching-tasks
   - .agents/skills/dispatching-tasks/SKILL.md
   - .agents/skills/following-repo-conventions
   - .agents/skills/following-repo-conventions/SKILL.md
+  - .agents/skills/handling-pr-review-inputs
+  - .agents/skills/handling-pr-review-inputs/SKILL.md
+  - .agents/skills/handling-pr-review-inputs/references/input.md
   - .agents/skills/handover
   - .agents/skills/handover/SKILL.md
   - .agents/skills/herdr-coding
   - .agents/skills/herdr-coding/SKILL.md
   - .agents/skills/humanizer-ja
   - .agents/skills/humanizer-ja/SKILL.md
+  - .agents/skills/noting-repo-conventions
+  - .agents/skills/noting-repo-conventions/SKILL.md
   - .agents/skills/planning-manual-checks
   - .agents/skills/planning-manual-checks/SKILL.md
   - .agents/skills/planning-manual-checks/references/viewpoints.md
@@ -848,8 +760,14 @@ dependencies:
   - .agents/skills/recording-manual-checks/SKILL.md
   - .agents/skills/resolving-pr-reviews
   - .agents/skills/resolving-pr-reviews/SKILL.md
+  - .agents/skills/resolving-pr-reviews/references/replies.md
   - .agents/skills/resolving-pr-reviews/references/watching.md
   - .agents/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb
+  - .agents/skills/resolving-pr-reviews/scripts/wait-copilot.sh
+  - .agents/skills/resolving-pr-reviews/scripts/watch-reviews.sh
+  - .agents/skills/reviewing-dependency-updates
+  - .agents/skills/reviewing-dependency-updates/SKILL.md
+  - .agents/skills/reviewing-dependency-updates/schemas/verdict.json
   - .agents/skills/reviewing-git-diffs
   - .agents/skills/reviewing-git-diffs/SKILL.md
   - .agents/skills/reviewing-git-diffs/scripts/snapshot.sh
@@ -882,13 +800,18 @@ dependencies:
   - .agents/skills/writing-notion-docs/SKILL.md
   - .agents/skills/writing-slack-messages
   - .agents/skills/writing-slack-messages/SKILL.md
+  - .claude/skills/applying-review-viewpoints
+  - .claude/skills/applying-review-viewpoints/SKILL.md
+  - .claude/skills/applying-review-viewpoints/references/guidelines/backend.md
+  - .claude/skills/applying-review-viewpoints/references/guidelines/common.md
+  - .claude/skills/applying-review-viewpoints/references/guidelines/terraform.md
   - .claude/skills/capturing-screens
   - .claude/skills/capturing-screens/SKILL.md
-  - .claude/skills/checking-library-updates
-  - .claude/skills/checking-library-updates/SKILL.md
-  - .claude/skills/checking-library-updates/schemas/verdict.json
+  - .claude/skills/checking-dependency-reviews
+  - .claude/skills/checking-dependency-reviews/SKILL.md
   - .claude/skills/checking-review-findings
   - .claude/skills/checking-review-findings/SKILL.md
+  - .claude/skills/checking-review-findings/schemas/ci.json
   - .claude/skills/committing-git-changes
   - .claude/skills/committing-git-changes/SKILL.md
   - .claude/skills/committing-git-changes/references/diagrams.md
@@ -901,14 +824,20 @@ dependencies:
   - .claude/skills/creating-git-branches/SKILL.md
   - .claude/skills/creating-pull-requests
   - .claude/skills/creating-pull-requests/SKILL.md
+  - .claude/skills/creating-pull-requests/scripts/base-branch.sh
+  - .claude/skills/creating-verify-skills
+  - .claude/skills/creating-verify-skills/SKILL.md
+  - .claude/skills/designing-changes
+  - .claude/skills/designing-changes/SKILL.md
   - .claude/skills/dispatching-tasks
   - .claude/skills/dispatching-tasks/SKILL.md
-  - .claude/skills/following-repo-conventions
-  - .claude/skills/following-repo-conventions/SKILL.md
+  - .claude/skills/handling-pr-review-inputs
+  - .claude/skills/handling-pr-review-inputs/SKILL.md
+  - .claude/skills/handling-pr-review-inputs/references/input.md
   - .claude/skills/handover
   - .claude/skills/handover/SKILL.md
-  - .claude/skills/herdr-coding
-  - .claude/skills/herdr-coding/SKILL.md
+  - .claude/skills/noting-repo-conventions
+  - .claude/skills/noting-repo-conventions/SKILL.md
   - .claude/skills/planning-manual-checks
   - .claude/skills/planning-manual-checks/SKILL.md
   - .claude/skills/planning-manual-checks/references/viewpoints.md
@@ -922,19 +851,19 @@ dependencies:
   - .claude/skills/recording-manual-checks/SKILL.md
   - .claude/skills/resolving-pr-reviews
   - .claude/skills/resolving-pr-reviews/SKILL.md
+  - .claude/skills/resolving-pr-reviews/references/replies.md
   - .claude/skills/resolving-pr-reviews/references/watching.md
   - .claude/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb
+  - .claude/skills/resolving-pr-reviews/scripts/wait-copilot.sh
+  - .claude/skills/resolving-pr-reviews/scripts/watch-reviews.sh
+  - .claude/skills/reviewing-dependency-updates
+  - .claude/skills/reviewing-dependency-updates/SKILL.md
+  - .claude/skills/reviewing-dependency-updates/schemas/verdict.json
   - .claude/skills/reviewing-git-diffs
   - .claude/skills/reviewing-git-diffs/SKILL.md
   - .claude/skills/reviewing-git-diffs/scripts/snapshot.sh
   - .claude/skills/reviewing-pull-requests
   - .claude/skills/reviewing-pull-requests/SKILL.md
-  - .claude/skills/reviewing-pull-requests/references/guidelines/backend.md
-  - .claude/skills/reviewing-pull-requests/references/guidelines/common.md
-  - .claude/skills/reviewing-pull-requests/references/guidelines/terraform.md
-  - .claude/skills/reviewing-pull-requests/references/input.md
-  - .claude/skills/reviewing-pull-requests/references/pr-content.md
-  - .claude/skills/reviewing-pull-requests/references/viewpoints.md
   - .claude/skills/reviewing-pull-requests/schemas/findings.json
   - .claude/skills/running-dev-flow
   - .claude/skills/running-dev-flow/SKILL.md
@@ -953,103 +882,127 @@ dependencies:
   - .claude/skills/writing-slack-messages
   - .claude/skills/writing-slack-messages/SKILL.md
   deployed_file_hashes:
-    .agents/skills/capturing-screens/SKILL.md: sha256:097ab2b12f5d06b55b016968ddb63b3613f7721edb746a96318d81130ab023cc
+    .agents/skills/applying-review-viewpoints/SKILL.md: sha256:dc4eb064b7cdfb5daa0ebbc218147a3239594dde37c1be80166f520b4ca9edde
+    .agents/skills/applying-review-viewpoints/references/guidelines/backend.md: sha256:8623e13a1ec2ecef86cdd024e85cccf0b1d006b413075bb288d2a58e5224baa0
+    .agents/skills/applying-review-viewpoints/references/guidelines/common.md: sha256:5505f71e25444d83c5d8f20b2f791e7a5f633d5de9a2563afad5761e9cd0ee3c
+    .agents/skills/applying-review-viewpoints/references/guidelines/terraform.md: sha256:60e15a967ecf978ab8850b8835abaea0c0f9651bf96fa2214fd30b5130a139f5
+    .agents/skills/capturing-screens/SKILL.md: sha256:cdc8a2e593da8dbf177750b4ed98e5e8bdb29aa01b9899db25a906f3b45cd3a5
+    .agents/skills/checking-dependency-reviews/SKILL.md: sha256:8d3f0197b6165fd02e10fd8fce585ee3f0abce9407eb120d00d856b0a3bc62d9
     .agents/skills/checking-library-updates/SKILL.md: sha256:718519da08a0df528e6aa003dce093d6bae33212834c9acf02ce1c4eec1609dd
     .agents/skills/checking-library-updates/schemas/verdict.json: sha256:a06ec4a04da88a2025ccd8fc9af58c2a928946f2628d4c33274e04a3b58057cf
-    .agents/skills/checking-review-findings/SKILL.md: sha256:705a0b91dc96441b01284fe58962fc296a6027d01f6ca9a72a0e07bdf992e026
-    .agents/skills/committing-git-changes/SKILL.md: sha256:707a441b6cc6cc833842109024b7b62bee216ca1ad166c067292e7700fef7507
+    .agents/skills/checking-review-findings/SKILL.md: sha256:c5d79b69b0dc97b5fd53eee52fe24dcfc2f831b13a0462452c29c3c44c9187fd
+    .agents/skills/checking-review-findings/schemas/ci.json: sha256:bf8a29d92ef52cfa5cd1de9d7cb745f51d87e3efdc4f830acd331a1e94129d46
+    .agents/skills/committing-git-changes/SKILL.md: sha256:52d23dba899b8d818b127e40a53e6144faf3d7734b900ea23a330c83010eb14d
     .agents/skills/committing-git-changes/references/diagrams.md: sha256:8b5894e1fb63cc47b003d03ca47c6d4010f5d7e81d259739b52f611aa470c3f2
     .agents/skills/committing-git-changes/references/disclosure.md: sha256:0494b690d81e04a787addb64de537221c0069a97101d0b2b0f1cfde1c3b55334
     .agents/skills/committing-git-changes/references/message.md: sha256:574066a8b06b3c1367de9c49ee752b3f7dc0babf47fc8bd7c805cf6b239f527f
     .agents/skills/committing-git-changes/references/templates.md: sha256:469b6cb1d59206c2196d0d892ff864c31c0dc9b970af881effb1df553b9499ed
-    .agents/skills/committing-git-changes/scripts/check_gitmoji.py: sha256:0c32f8d386b11f586e3991591ebe2f1c5465797c6a03cde0f0a124f72a5649c7
+    .agents/skills/committing-git-changes/scripts/check_gitmoji.py: sha256:15e2b775fefc0155ee7d2bbd1de3ba092bd6c2f4e7bddfc5ba3c9482262f6020
     .agents/skills/committing-git-changes/scripts/gitmojis.json: sha256:e9df5954b1fdf4ed4f7a522906c59ec709269527d6b4233c1f6848e6a54adfca
-    .agents/skills/creating-git-branches/SKILL.md: sha256:be35b1edcd1dc8f01e3332d8449562ff06dbbc6dd446c30e95972708b99c6d07
-    .agents/skills/creating-pull-requests/SKILL.md: sha256:c0ca8dacdabc36a4d413d0dbb254a2b532ae6034897b1e1c90acca80c3ad8c9e
-    .agents/skills/dispatching-tasks/SKILL.md: sha256:042aba5246774505e0ad994fc150dc86b0600fb691c5815866986439fc24854d
+    .agents/skills/creating-git-branches/SKILL.md: sha256:c7733d5ba8ba8c30ac1be540dcca6ab72bcef5dd15a63d2a66e9d02622f1f8ac
+    .agents/skills/creating-pull-requests/SKILL.md: sha256:7cb2dc9ef06e5f102234cd9bf395b527e4919bf8debd17c038ba103573347aba
+    .agents/skills/creating-pull-requests/scripts/base-branch.sh: sha256:1276c32fd75b2bca485009b1c20cc34653fedae45acd1121655ba93145ae527a
+    .agents/skills/creating-verify-skills/SKILL.md: sha256:af5f74812e8405c195c71e6bf4146ad562a4c0a08037d9fac0199ce67c941906
+    .agents/skills/designing-changes/SKILL.md: sha256:91ea9ae9253412a5e6283bb8315c2f7b2a89535eaccb29f9c90da10e4e8755d8
+    .agents/skills/dispatching-tasks/SKILL.md: sha256:996d027ba79801fce59020ee7d0277535dfa653ef235d8434d67401be7826ea8
     .agents/skills/following-repo-conventions/SKILL.md: sha256:dc60306d2b760a6010fbfe3bba65c399b7de8b39a2a74986dd5dfbf20fa0d13d
+    .agents/skills/handling-pr-review-inputs/SKILL.md: sha256:22f45886ecac9a28b55572ac1254318a37ef312ac9771d0d0581b673b049370e
+    .agents/skills/handling-pr-review-inputs/references/input.md: sha256:d1e4ac122b2665c9742c20d3879720caa115027967de9f443c5f83d9107ccd2b
     .agents/skills/handover/SKILL.md: sha256:d77e7ea1613630c39cd43a9055adb6ab4592f87e7bacdf9166dd25aa001012c4
     .agents/skills/herdr-coding/SKILL.md: sha256:154a33a53a61a63fd548a6952b006dbe5a363f077637777060e88cea67a10136
     .agents/skills/humanizer-ja/SKILL.md: sha256:6cd8a16cc3329a6b185603023e3d2fc40d009cfb6edfa84aaf8443c99273c93f
-    .agents/skills/planning-manual-checks/SKILL.md: sha256:935fd497f9455ec9daf1659d65c19707b74734f28332e7a926f504d4caec64d3
+    .agents/skills/noting-repo-conventions/SKILL.md: sha256:cf814e9da836c0359fc36735dd0d3f7412b27aaab2550a72e6ddfa3e9c1e3040
+    .agents/skills/planning-manual-checks/SKILL.md: sha256:cc6200f00ce021e6a9c4cf71b8a9c465ca426b092f24f65aaea05065ce441e75
     .agents/skills/planning-manual-checks/references/viewpoints.md: sha256:9fb8ba7eead294d2be98f39c0cd9b0cf839c32e70cd9d6cc03e4920ab5ab5969
-    .agents/skills/recording-browser-videos/SKILL.md: sha256:6cf8a486c133f5cf5f505b045fccd314a7a033346a55af51cd3bffb435b1af45
-    .agents/skills/recording-browser-videos/references/browser.md: sha256:3d66ca316dcb734df02d12e09bef15be7c86549fca5f381a18cbb6535a079f7c
+    .agents/skills/recording-browser-videos/SKILL.md: sha256:198b9af4faceaaeedd085a9b6db2327b4174383e538b2d9dfeafcebed4eee20b
+    .agents/skills/recording-browser-videos/references/browser.md: sha256:7eb82772a7eb38bbb5f50e86f00259871fb964baab1099918ab053c78dcf1a86
     .agents/skills/recording-browser-videos/scripts/decor.js: sha256:5cb7c704b37f8878028e113a77f1620752dc61b8f73388dfba0da7b76602241d
-    .agents/skills/recording-browser-videos/scripts/lib.sh: sha256:83d83c71255c6fa42afcc0e0ed616d82fa23d1758c3ddec50293c52ad0f7cf5d
-    .agents/skills/recording-browser-videos/scripts/record-scenes.sh: sha256:88186d8b38427130e3e207093db2dd93e1109a0a37efb392f4f1339e771d1b63
-    .agents/skills/recording-manual-checks/SKILL.md: sha256:ad9431cac1fb8286a48faeed0e7fb440d190eb193d12f99fadefbf69c7d99202
-    .agents/skills/resolving-pr-reviews/SKILL.md: sha256:d8ae8265312776f5dd56df177d78cc80341d38787464de4fd13146025e00e5b6
-    .agents/skills/resolving-pr-reviews/references/watching.md: sha256:aa4221f46ecc51000a8d66e91dd4d4a12f006280bd8d8f76b5e0e3c863f90d65
-    .agents/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb: sha256:89bf297bae877a59cdd5802665d28ed1c56c6587f14219ce59883e1b347f981d
-    .agents/skills/reviewing-git-diffs/SKILL.md: sha256:dc7aa5dc296ce0288691e9866be74ef3b7d24396781742055bb463cb6fc2c8f0
+    .agents/skills/recording-browser-videos/scripts/lib.sh: sha256:8f2f548660f5709b1b80dd79bece05afbf062bc6c67216c65ef5af3578bc882a
+    .agents/skills/recording-browser-videos/scripts/record-scenes.sh: sha256:5440dbea05540e4e71d76eb9ef12eac4f99770b7bc964fa29f949821dd6a124d
+    .agents/skills/recording-manual-checks/SKILL.md: sha256:783041bf008837493ccfab79706fd30addfefb4331efad65e3c7fb5f4f96424e
+    .agents/skills/resolving-pr-reviews/SKILL.md: sha256:c8a248d28df8682dc14fdd56cbeb589bc99385097a5ee6cb93b4a51bf8c02e9b
+    .agents/skills/resolving-pr-reviews/references/replies.md: sha256:9e492022f2aa2389614358d37a29adbaacb2644160e12c57227f02fd39a32001
+    .agents/skills/resolving-pr-reviews/references/watching.md: sha256:51fc06c6e5199d34171ce825282554fce1a6a4faa543e146ba27ac2df5225878
+    .agents/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb: sha256:8c6beaba993368d7953ea6fb1d92d9fd6e7b069054deff2d98eaad864f41b764
+    .agents/skills/resolving-pr-reviews/scripts/wait-copilot.sh: sha256:07a007a05b8ea4d032049a48c01f99c652b6ad56f847efbb8b50d09eed81e212
+    .agents/skills/resolving-pr-reviews/scripts/watch-reviews.sh: sha256:aebc523e970d3960979a32d3aac5bfc8c613de38d2476ee9d403b2cbaf2e93df
+    .agents/skills/reviewing-dependency-updates/SKILL.md: sha256:549701882baa4f913d0053773fe944a4b679db2078ae1aaa805787e9e0a70be3
+    .agents/skills/reviewing-dependency-updates/schemas/verdict.json: sha256:f78fe31af4a62e506d4b69c8f97549be2804968455bcad23de8a5d52f8e196d6
+    .agents/skills/reviewing-git-diffs/SKILL.md: sha256:7e99fdabafef1ad3a8572ecb26037960d7fc20d463a2440d4ff495812e4316f6
     .agents/skills/reviewing-git-diffs/scripts/snapshot.sh: sha256:53af0f4be563a48423831dc37366d0019c08ee794f96b6933d376741abecf218
-    .agents/skills/reviewing-pull-requests/SKILL.md: sha256:8acaa8bb427f723e2e9b4f7e8b191c09d0715217fc78eb090f7ae4e899a50bda
+    .agents/skills/reviewing-pull-requests/SKILL.md: sha256:c463dbac6461e46cf750131889882c397fcd1dd87efc7782c0ae9ed0021e598e
     .agents/skills/reviewing-pull-requests/references/guidelines/backend.md: sha256:8623e13a1ec2ecef86cdd024e85cccf0b1d006b413075bb288d2a58e5224baa0
     .agents/skills/reviewing-pull-requests/references/guidelines/common.md: sha256:61176736594fa5c3678698220edbeef456081b3bf85f4dbbf362d5627e913a4f
     .agents/skills/reviewing-pull-requests/references/guidelines/terraform.md: sha256:60e15a967ecf978ab8850b8835abaea0c0f9651bf96fa2214fd30b5130a139f5
     .agents/skills/reviewing-pull-requests/references/input.md: sha256:28271aa53b696fa8cd6f9b556d09d69fb4a72891392461794b0d87ce21bb81fe
     .agents/skills/reviewing-pull-requests/references/pr-content.md: sha256:b29cefc7f62337a3c6d2872f5080d2dcf6154a4638ead8009084640bfced5726
     .agents/skills/reviewing-pull-requests/references/viewpoints.md: sha256:208291667a894e0f30e4c635f584dbe702dba72f9dcb3ed495c4bc33876891ae
-    .agents/skills/reviewing-pull-requests/schemas/findings.json: sha256:9d488b047b22a4d9e193b0ad13fcce448cc1b9c6c7db10ea1f03413bd72bf191
+    .agents/skills/reviewing-pull-requests/schemas/findings.json: sha256:2f5c70acfbd54235a9ecb3daa491e61457173c889720e9a8802dd98a46fdbd70
     .agents/skills/reviewing-writing/SKILL.md: sha256:3c01f14f3652490635b02fc03bf270e4c5bc5fedbcbc34c11e22e8f001681e89
     .agents/skills/reviewing-writing/references/diagrams.md: sha256:8b5894e1fb63cc47b003d03ca47c6d4010f5d7e81d259739b52f611aa470c3f2
     .agents/skills/reviewing-writing/textlintrc.json: sha256:2005a62818e93015b12b4095c211fc0628e15c3e7f778b37133197f9db5285bf
-    .agents/skills/running-dev-flow/SKILL.md: sha256:175c293dacffc91f35c90e692e196e571b8d135ad21a9dac8e16fe846155b52e
-    .agents/skills/stacking-pull-requests/SKILL.md: sha256:ccb0692ee20435a5c693145a3dd58a11c1086775324d7fa6f581e67749894dd0
+    .agents/skills/running-dev-flow/SKILL.md: sha256:dfe33c1ddf7bd6e69a62d41a9dcc4eafb96104ad747c031e438d4f4aa035788c
+    .agents/skills/stacking-pull-requests/SKILL.md: sha256:67871bcb3b36905038cc7878eb777ba62b2fdeedbf5f23d3f8ba05eea37f8d60
     .agents/skills/tuning-japanese-prompts/SKILL.md: sha256:17391b5e5d9384bc24d4402aa573d7ebabd0c8f70f4cdf075abbebb60d029331
     .agents/skills/uploading-pr-media/SKILL.md: sha256:e5461f312f407c70ac3d823cb706eacb0d893bcc376e13152027c670c8d517b5
     .agents/skills/writing-code-comments/SKILL.md: sha256:059b1e249fdd35b7f19c36ee9d832ffa12da061ad330e793a2eb27e48499d52d
     .agents/skills/writing-explainer-pages/SKILL.md: sha256:9cf2213af19f860e9c1b3ec0b90a2b67b0254552c0ad607bae95f3f536401c72
     .agents/skills/writing-notion-docs/SKILL.md: sha256:94260d0e4ac9704ccd362016bcb8182e294479401282442061ad895217aeee38
     .agents/skills/writing-slack-messages/SKILL.md: sha256:ea2bc5b8f60d4ac65d788cf94b1a28624f195755c2cd52c4ef9470d254b2e3b1
-    .claude/skills/capturing-screens/SKILL.md: sha256:097ab2b12f5d06b55b016968ddb63b3613f7721edb746a96318d81130ab023cc
-    .claude/skills/checking-library-updates/SKILL.md: sha256:718519da08a0df528e6aa003dce093d6bae33212834c9acf02ce1c4eec1609dd
-    .claude/skills/checking-library-updates/schemas/verdict.json: sha256:a06ec4a04da88a2025ccd8fc9af58c2a928946f2628d4c33274e04a3b58057cf
-    .claude/skills/checking-review-findings/SKILL.md: sha256:705a0b91dc96441b01284fe58962fc296a6027d01f6ca9a72a0e07bdf992e026
-    .claude/skills/committing-git-changes/SKILL.md: sha256:707a441b6cc6cc833842109024b7b62bee216ca1ad166c067292e7700fef7507
+    .claude/skills/applying-review-viewpoints/SKILL.md: sha256:dc4eb064b7cdfb5daa0ebbc218147a3239594dde37c1be80166f520b4ca9edde
+    .claude/skills/applying-review-viewpoints/references/guidelines/backend.md: sha256:8623e13a1ec2ecef86cdd024e85cccf0b1d006b413075bb288d2a58e5224baa0
+    .claude/skills/applying-review-viewpoints/references/guidelines/common.md: sha256:5505f71e25444d83c5d8f20b2f791e7a5f633d5de9a2563afad5761e9cd0ee3c
+    .claude/skills/applying-review-viewpoints/references/guidelines/terraform.md: sha256:60e15a967ecf978ab8850b8835abaea0c0f9651bf96fa2214fd30b5130a139f5
+    .claude/skills/capturing-screens/SKILL.md: sha256:cdc8a2e593da8dbf177750b4ed98e5e8bdb29aa01b9899db25a906f3b45cd3a5
+    .claude/skills/checking-dependency-reviews/SKILL.md: sha256:8d3f0197b6165fd02e10fd8fce585ee3f0abce9407eb120d00d856b0a3bc62d9
+    .claude/skills/checking-review-findings/SKILL.md: sha256:c5d79b69b0dc97b5fd53eee52fe24dcfc2f831b13a0462452c29c3c44c9187fd
+    .claude/skills/checking-review-findings/schemas/ci.json: sha256:bf8a29d92ef52cfa5cd1de9d7cb745f51d87e3efdc4f830acd331a1e94129d46
+    .claude/skills/committing-git-changes/SKILL.md: sha256:52d23dba899b8d818b127e40a53e6144faf3d7734b900ea23a330c83010eb14d
     .claude/skills/committing-git-changes/references/diagrams.md: sha256:8b5894e1fb63cc47b003d03ca47c6d4010f5d7e81d259739b52f611aa470c3f2
     .claude/skills/committing-git-changes/references/disclosure.md: sha256:0494b690d81e04a787addb64de537221c0069a97101d0b2b0f1cfde1c3b55334
     .claude/skills/committing-git-changes/references/message.md: sha256:574066a8b06b3c1367de9c49ee752b3f7dc0babf47fc8bd7c805cf6b239f527f
     .claude/skills/committing-git-changes/references/templates.md: sha256:469b6cb1d59206c2196d0d892ff864c31c0dc9b970af881effb1df553b9499ed
-    .claude/skills/committing-git-changes/scripts/check_gitmoji.py: sha256:0c32f8d386b11f586e3991591ebe2f1c5465797c6a03cde0f0a124f72a5649c7
+    .claude/skills/committing-git-changes/scripts/check_gitmoji.py: sha256:15e2b775fefc0155ee7d2bbd1de3ba092bd6c2f4e7bddfc5ba3c9482262f6020
     .claude/skills/committing-git-changes/scripts/gitmojis.json: sha256:e9df5954b1fdf4ed4f7a522906c59ec709269527d6b4233c1f6848e6a54adfca
-    .claude/skills/creating-git-branches/SKILL.md: sha256:be35b1edcd1dc8f01e3332d8449562ff06dbbc6dd446c30e95972708b99c6d07
-    .claude/skills/creating-pull-requests/SKILL.md: sha256:c0ca8dacdabc36a4d413d0dbb254a2b532ae6034897b1e1c90acca80c3ad8c9e
-    .claude/skills/dispatching-tasks/SKILL.md: sha256:042aba5246774505e0ad994fc150dc86b0600fb691c5815866986439fc24854d
-    .claude/skills/following-repo-conventions/SKILL.md: sha256:dc60306d2b760a6010fbfe3bba65c399b7de8b39a2a74986dd5dfbf20fa0d13d
+    .claude/skills/creating-git-branches/SKILL.md: sha256:c7733d5ba8ba8c30ac1be540dcca6ab72bcef5dd15a63d2a66e9d02622f1f8ac
+    .claude/skills/creating-pull-requests/SKILL.md: sha256:7cb2dc9ef06e5f102234cd9bf395b527e4919bf8debd17c038ba103573347aba
+    .claude/skills/creating-pull-requests/scripts/base-branch.sh: sha256:1276c32fd75b2bca485009b1c20cc34653fedae45acd1121655ba93145ae527a
+    .claude/skills/creating-verify-skills/SKILL.md: sha256:af5f74812e8405c195c71e6bf4146ad562a4c0a08037d9fac0199ce67c941906
+    .claude/skills/designing-changes/SKILL.md: sha256:91ea9ae9253412a5e6283bb8315c2f7b2a89535eaccb29f9c90da10e4e8755d8
+    .claude/skills/dispatching-tasks/SKILL.md: sha256:996d027ba79801fce59020ee7d0277535dfa653ef235d8434d67401be7826ea8
+    .claude/skills/handling-pr-review-inputs/SKILL.md: sha256:22f45886ecac9a28b55572ac1254318a37ef312ac9771d0d0581b673b049370e
+    .claude/skills/handling-pr-review-inputs/references/input.md: sha256:d1e4ac122b2665c9742c20d3879720caa115027967de9f443c5f83d9107ccd2b
     .claude/skills/handover/SKILL.md: sha256:d77e7ea1613630c39cd43a9055adb6ab4592f87e7bacdf9166dd25aa001012c4
-    .claude/skills/herdr-coding/SKILL.md: sha256:154a33a53a61a63fd548a6952b006dbe5a363f077637777060e88cea67a10136
-    .claude/skills/planning-manual-checks/SKILL.md: sha256:935fd497f9455ec9daf1659d65c19707b74734f28332e7a926f504d4caec64d3
+    .claude/skills/noting-repo-conventions/SKILL.md: sha256:cf814e9da836c0359fc36735dd0d3f7412b27aaab2550a72e6ddfa3e9c1e3040
+    .claude/skills/planning-manual-checks/SKILL.md: sha256:cc6200f00ce021e6a9c4cf71b8a9c465ca426b092f24f65aaea05065ce441e75
     .claude/skills/planning-manual-checks/references/viewpoints.md: sha256:9fb8ba7eead294d2be98f39c0cd9b0cf839c32e70cd9d6cc03e4920ab5ab5969
-    .claude/skills/recording-browser-videos/SKILL.md: sha256:6cf8a486c133f5cf5f505b045fccd314a7a033346a55af51cd3bffb435b1af45
-    .claude/skills/recording-browser-videos/references/browser.md: sha256:3d66ca316dcb734df02d12e09bef15be7c86549fca5f381a18cbb6535a079f7c
+    .claude/skills/recording-browser-videos/SKILL.md: sha256:198b9af4faceaaeedd085a9b6db2327b4174383e538b2d9dfeafcebed4eee20b
+    .claude/skills/recording-browser-videos/references/browser.md: sha256:7eb82772a7eb38bbb5f50e86f00259871fb964baab1099918ab053c78dcf1a86
     .claude/skills/recording-browser-videos/scripts/decor.js: sha256:5cb7c704b37f8878028e113a77f1620752dc61b8f73388dfba0da7b76602241d
-    .claude/skills/recording-browser-videos/scripts/lib.sh: sha256:83d83c71255c6fa42afcc0e0ed616d82fa23d1758c3ddec50293c52ad0f7cf5d
-    .claude/skills/recording-browser-videos/scripts/record-scenes.sh: sha256:88186d8b38427130e3e207093db2dd93e1109a0a37efb392f4f1339e771d1b63
-    .claude/skills/recording-manual-checks/SKILL.md: sha256:ad9431cac1fb8286a48faeed0e7fb440d190eb193d12f99fadefbf69c7d99202
-    .claude/skills/resolving-pr-reviews/SKILL.md: sha256:d8ae8265312776f5dd56df177d78cc80341d38787464de4fd13146025e00e5b6
-    .claude/skills/resolving-pr-reviews/references/watching.md: sha256:aa4221f46ecc51000a8d66e91dd4d4a12f006280bd8d8f76b5e0e3c863f90d65
-    .claude/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb: sha256:89bf297bae877a59cdd5802665d28ed1c56c6587f14219ce59883e1b347f981d
-    .claude/skills/reviewing-git-diffs/SKILL.md: sha256:dc7aa5dc296ce0288691e9866be74ef3b7d24396781742055bb463cb6fc2c8f0
+    .claude/skills/recording-browser-videos/scripts/lib.sh: sha256:8f2f548660f5709b1b80dd79bece05afbf062bc6c67216c65ef5af3578bc882a
+    .claude/skills/recording-browser-videos/scripts/record-scenes.sh: sha256:5440dbea05540e4e71d76eb9ef12eac4f99770b7bc964fa29f949821dd6a124d
+    .claude/skills/recording-manual-checks/SKILL.md: sha256:783041bf008837493ccfab79706fd30addfefb4331efad65e3c7fb5f4f96424e
+    .claude/skills/resolving-pr-reviews/SKILL.md: sha256:c8a248d28df8682dc14fdd56cbeb589bc99385097a5ee6cb93b4a51bf8c02e9b
+    .claude/skills/resolving-pr-reviews/references/replies.md: sha256:9e492022f2aa2389614358d37a29adbaacb2644160e12c57227f02fd39a32001
+    .claude/skills/resolving-pr-reviews/references/watching.md: sha256:51fc06c6e5199d34171ce825282554fce1a6a4faa543e146ba27ac2df5225878
+    .claude/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb: sha256:8c6beaba993368d7953ea6fb1d92d9fd6e7b069054deff2d98eaad864f41b764
+    .claude/skills/resolving-pr-reviews/scripts/wait-copilot.sh: sha256:07a007a05b8ea4d032049a48c01f99c652b6ad56f847efbb8b50d09eed81e212
+    .claude/skills/resolving-pr-reviews/scripts/watch-reviews.sh: sha256:aebc523e970d3960979a32d3aac5bfc8c613de38d2476ee9d403b2cbaf2e93df
+    .claude/skills/reviewing-dependency-updates/SKILL.md: sha256:549701882baa4f913d0053773fe944a4b679db2078ae1aaa805787e9e0a70be3
+    .claude/skills/reviewing-dependency-updates/schemas/verdict.json: sha256:f78fe31af4a62e506d4b69c8f97549be2804968455bcad23de8a5d52f8e196d6
+    .claude/skills/reviewing-git-diffs/SKILL.md: sha256:7e99fdabafef1ad3a8572ecb26037960d7fc20d463a2440d4ff495812e4316f6
     .claude/skills/reviewing-git-diffs/scripts/snapshot.sh: sha256:53af0f4be563a48423831dc37366d0019c08ee794f96b6933d376741abecf218
-    .claude/skills/reviewing-pull-requests/SKILL.md: sha256:8acaa8bb427f723e2e9b4f7e8b191c09d0715217fc78eb090f7ae4e899a50bda
-    .claude/skills/reviewing-pull-requests/references/guidelines/backend.md: sha256:8623e13a1ec2ecef86cdd024e85cccf0b1d006b413075bb288d2a58e5224baa0
-    .claude/skills/reviewing-pull-requests/references/guidelines/common.md: sha256:61176736594fa5c3678698220edbeef456081b3bf85f4dbbf362d5627e913a4f
-    .claude/skills/reviewing-pull-requests/references/guidelines/terraform.md: sha256:60e15a967ecf978ab8850b8835abaea0c0f9651bf96fa2214fd30b5130a139f5
-    .claude/skills/reviewing-pull-requests/references/input.md: sha256:28271aa53b696fa8cd6f9b556d09d69fb4a72891392461794b0d87ce21bb81fe
-    .claude/skills/reviewing-pull-requests/references/pr-content.md: sha256:b29cefc7f62337a3c6d2872f5080d2dcf6154a4638ead8009084640bfced5726
-    .claude/skills/reviewing-pull-requests/references/viewpoints.md: sha256:208291667a894e0f30e4c635f584dbe702dba72f9dcb3ed495c4bc33876891ae
-    .claude/skills/reviewing-pull-requests/schemas/findings.json: sha256:9d488b047b22a4d9e193b0ad13fcce448cc1b9c6c7db10ea1f03413bd72bf191
-    .claude/skills/running-dev-flow/SKILL.md: sha256:175c293dacffc91f35c90e692e196e571b8d135ad21a9dac8e16fe846155b52e
-    .claude/skills/stacking-pull-requests/SKILL.md: sha256:ccb0692ee20435a5c693145a3dd58a11c1086775324d7fa6f581e67749894dd0
+    .claude/skills/reviewing-pull-requests/SKILL.md: sha256:c463dbac6461e46cf750131889882c397fcd1dd87efc7782c0ae9ed0021e598e
+    .claude/skills/reviewing-pull-requests/schemas/findings.json: sha256:2f5c70acfbd54235a9ecb3daa491e61457173c889720e9a8802dd98a46fdbd70
+    .claude/skills/running-dev-flow/SKILL.md: sha256:dfe33c1ddf7bd6e69a62d41a9dcc4eafb96104ad747c031e438d4f4aa035788c
+    .claude/skills/stacking-pull-requests/SKILL.md: sha256:67871bcb3b36905038cc7878eb777ba62b2fdeedbf5f23d3f8ba05eea37f8d60
     .claude/skills/tuning-japanese-prompts/SKILL.md: sha256:17391b5e5d9384bc24d4402aa573d7ebabd0c8f70f4cdf075abbebb60d029331
     .claude/skills/uploading-pr-media/SKILL.md: sha256:e5461f312f407c70ac3d823cb706eacb0d893bcc376e13152027c670c8d517b5
     .claude/skills/writing-code-comments/SKILL.md: sha256:059b1e249fdd35b7f19c36ee9d832ffa12da061ad330e793a2eb27e48499d52d
     .claude/skills/writing-explainer-pages/SKILL.md: sha256:9cf2213af19f860e9c1b3ec0b90a2b67b0254552c0ad607bae95f3f536401c72
     .claude/skills/writing-notion-docs/SKILL.md: sha256:94260d0e4ac9704ccd362016bcb8182e294479401282442061ad895217aeee38
     .claude/skills/writing-slack-messages/SKILL.md: sha256:ea2bc5b8f60d4ac65d788cf94b1a28624f195755c2cd52c4ef9470d254b2e3b1
-  content_hash: sha256:a0c84740ba11ab37c19b312e568f2403781d68a40175dbd2ae5a5f2a3f97ad0e
+  content_hash: sha256:ff04b342f7c8b386e6a495e7d42ce5c1cd931890546174e30e0aa2e1b69f3700
 - repo_url: mattpocock/skills
   name: mattpocock-skills
   host: github.com
@@ -1109,10 +1062,7 @@ dependencies:
     .claude/skills/to-questionnaire/agents/openai.yaml: sha256:9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2
   content_hash: sha256:85e73a1b3ba5510c07ebd2d2ed51b5eb45f4f5612657d0f713f538fbb972664e
   skill_subset:
-  - domain-modeling
-  - grill-with-docs
   - grilling
-  - to-questionnaire
   declared_license: MIT
 - repo_url: microsoft/playwright-cli
   name: playwright-cli
@@ -1182,155 +1132,6 @@ dependencies:
   is_virtual: true
   package_type: claude_skill
   content_hash: sha256:f88b5551d606efdff3a10e1e6b3d5900e373cb25f9cafdbe08840c76af36508b
-- repo_url: nicobailon/visual-explainer
-  name: visual-explainer
-  host: github.com
-  resolved_commit: 9d5f880b7e8e0a9a80c890b8e1bb6918b68481ad
-  resolved_ref: 9d5f880b7e8e0a9a80c890b8e1bb6918b68481ad
-  version: 0.15.0
-  virtual_path: plugins/visual-explainer
-  is_virtual: true
-  package_type: hybrid
-  content_hash: sha256:9dc3dff9740d6837642e4fd8fff00894d8b3663db0cfa49de5d2320f1e569307
-  declared_license: MIT
-- repo_url: nidhinjs/prompt-master
-  name: prompt-master
-  host: github.com
-  resolved_commit: 49b3a72469b1e7287d66387004ccfcca90e5968a
-  resolved_ref: 49b3a72469b1e7287d66387004ccfcca90e5968a
-  version: unknown
-  package_type: claude_skill
-  deployed_files:
-  - .agents/skills/prompt-master
-  - .agents/skills/prompt-master/LICENSE
-  - .agents/skills/prompt-master/README.md
-  - .agents/skills/prompt-master/SKILL.md
-  - .agents/skills/prompt-master/references/patterns.md
-  - .agents/skills/prompt-master/references/templates.md
-  - .claude/skills/prompt-master
-  - .claude/skills/prompt-master/LICENSE
-  - .claude/skills/prompt-master/README.md
-  - .claude/skills/prompt-master/SKILL.md
-  - .claude/skills/prompt-master/references/patterns.md
-  - .claude/skills/prompt-master/references/templates.md
-  deployed_file_hashes:
-    .agents/skills/prompt-master/LICENSE: sha256:29e8ba0b54274eaa92b7cb074fe1765ba7b83993e0d2605e5308c6972a47daa7
-    .agents/skills/prompt-master/README.md: sha256:3a43506bd5d3c19e39fd16cdacfc8b199107291801867099dbf330c5da5a38e7
-    .agents/skills/prompt-master/SKILL.md: sha256:36e68cdcd62c38b2f99c2538c83fefb8c8837ea9b7eed75297fe76e45c452e75
-    .agents/skills/prompt-master/references/patterns.md: sha256:95e7b16c32cdf7a5971a952cd40841875dea97fa7c96154e42f1afd2cf468d91
-    .agents/skills/prompt-master/references/templates.md: sha256:164f151958cc8aa64954a1d35c1b57f99a58f2c57be9742a86defb9f171fabed
-    .claude/skills/prompt-master/LICENSE: sha256:29e8ba0b54274eaa92b7cb074fe1765ba7b83993e0d2605e5308c6972a47daa7
-    .claude/skills/prompt-master/README.md: sha256:3a43506bd5d3c19e39fd16cdacfc8b199107291801867099dbf330c5da5a38e7
-    .claude/skills/prompt-master/SKILL.md: sha256:36e68cdcd62c38b2f99c2538c83fefb8c8837ea9b7eed75297fe76e45c452e75
-    .claude/skills/prompt-master/references/patterns.md: sha256:95e7b16c32cdf7a5971a952cd40841875dea97fa7c96154e42f1afd2cf468d91
-    .claude/skills/prompt-master/references/templates.md: sha256:164f151958cc8aa64954a1d35c1b57f99a58f2c57be9742a86defb9f171fabed
-  content_hash: sha256:1ae0c2483ce2478e428078907f3e5d195201db42609b5bdc83cf75c46ed83671
-- repo_url: openai/skills
-  name: notion-research-documentation
-  host: github.com
-  resolved_commit: 77963424cd7687fd52e5fcfdd3f08d826ab9b1ab
-  resolved_ref: 77963424cd7687fd52e5fcfdd3f08d826ab9b1ab
-  version: unknown
-  virtual_path: skills/.curated/notion-research-documentation
-  is_virtual: true
-  package_type: claude_skill
-  deployed_files:
-  - .agents/skills/notion-research-documentation
-  - .agents/skills/notion-research-documentation/LICENSE.txt
-  - .agents/skills/notion-research-documentation/SKILL.md
-  - .agents/skills/notion-research-documentation/agents/openai.yaml
-  - .agents/skills/notion-research-documentation/assets/notion-small.svg
-  - .agents/skills/notion-research-documentation/assets/notion.png
-  - .agents/skills/notion-research-documentation/evaluations/README.md
-  - .agents/skills/notion-research-documentation/evaluations/basic-research.json
-  - .agents/skills/notion-research-documentation/evaluations/research-to-database.json
-  - .agents/skills/notion-research-documentation/examples/competitor-analysis.md
-  - .agents/skills/notion-research-documentation/examples/market-research.md
-  - .agents/skills/notion-research-documentation/examples/technical-investigation.md
-  - .agents/skills/notion-research-documentation/examples/trip-planning.md
-  - .agents/skills/notion-research-documentation/reference/advanced-search.md
-  - .agents/skills/notion-research-documentation/reference/citations.md
-  - .agents/skills/notion-research-documentation/reference/comparison-format.md
-  - .agents/skills/notion-research-documentation/reference/comparison-template.md
-  - .agents/skills/notion-research-documentation/reference/comprehensive-report-format.md
-  - .agents/skills/notion-research-documentation/reference/comprehensive-report-template.md
-  - .agents/skills/notion-research-documentation/reference/format-selection-guide.md
-  - .agents/skills/notion-research-documentation/reference/quick-brief-format.md
-  - .agents/skills/notion-research-documentation/reference/quick-brief-template.md
-  - .agents/skills/notion-research-documentation/reference/research-summary-format.md
-  - .agents/skills/notion-research-documentation/reference/research-summary-template.md
-  - .claude/skills/notion-research-documentation
-  - .claude/skills/notion-research-documentation/LICENSE.txt
-  - .claude/skills/notion-research-documentation/SKILL.md
-  - .claude/skills/notion-research-documentation/agents/openai.yaml
-  - .claude/skills/notion-research-documentation/assets/notion-small.svg
-  - .claude/skills/notion-research-documentation/assets/notion.png
-  - .claude/skills/notion-research-documentation/evaluations/README.md
-  - .claude/skills/notion-research-documentation/evaluations/basic-research.json
-  - .claude/skills/notion-research-documentation/evaluations/research-to-database.json
-  - .claude/skills/notion-research-documentation/examples/competitor-analysis.md
-  - .claude/skills/notion-research-documentation/examples/market-research.md
-  - .claude/skills/notion-research-documentation/examples/technical-investigation.md
-  - .claude/skills/notion-research-documentation/examples/trip-planning.md
-  - .claude/skills/notion-research-documentation/reference/advanced-search.md
-  - .claude/skills/notion-research-documentation/reference/citations.md
-  - .claude/skills/notion-research-documentation/reference/comparison-format.md
-  - .claude/skills/notion-research-documentation/reference/comparison-template.md
-  - .claude/skills/notion-research-documentation/reference/comprehensive-report-format.md
-  - .claude/skills/notion-research-documentation/reference/comprehensive-report-template.md
-  - .claude/skills/notion-research-documentation/reference/format-selection-guide.md
-  - .claude/skills/notion-research-documentation/reference/quick-brief-format.md
-  - .claude/skills/notion-research-documentation/reference/quick-brief-template.md
-  - .claude/skills/notion-research-documentation/reference/research-summary-format.md
-  - .claude/skills/notion-research-documentation/reference/research-summary-template.md
-  deployed_file_hashes:
-    .agents/skills/notion-research-documentation/LICENSE.txt: sha256:0f377d9b2a1db642e4b0531ffa126e96d9bc6c085f8d9441f220fb25f723c6f8
-    .agents/skills/notion-research-documentation/SKILL.md: sha256:e88a46da978cf6f088a788fa92ee736df699a355a72f41f14bdc258bf3ef57e7
-    .agents/skills/notion-research-documentation/agents/openai.yaml: sha256:4b30833ad6a110f63a7809ee1f11f2154f2301f4ae845d0432208f386d97f3d3
-    .agents/skills/notion-research-documentation/assets/notion-small.svg: sha256:00f5e4b758cc5c3e36e783dca2fabfafd05169c2f2175063e56d2e1fb6a55f81
-    .agents/skills/notion-research-documentation/assets/notion.png: sha256:5eef1e62d96a3d09bc9d18e4140486c22799145b017033bd0924c2c49d741cd4
-    .agents/skills/notion-research-documentation/evaluations/README.md: sha256:3b4e26d61cf17f9357e5a80f90da662f3d858294f69cad5e94c620bf1ce29455
-    .agents/skills/notion-research-documentation/evaluations/basic-research.json: sha256:41077f0746f28d4e6a12d88c6c2a23ceb5590dc448df4ed8c1335165d0ac6bb9
-    .agents/skills/notion-research-documentation/evaluations/research-to-database.json: sha256:a442c3a60b864f98c2de80bc2e55176773fe31f87feab59b9d1bfd029966496d
-    .agents/skills/notion-research-documentation/examples/competitor-analysis.md: sha256:e51bf2f471d928c4c908f85c86fba81a1b42ceba468bb46024e33adf5c29e4ca
-    .agents/skills/notion-research-documentation/examples/market-research.md: sha256:cb4ed96c9763fe2309354a40a7822c4770a7952909c01b890b3962e0e01adc4d
-    .agents/skills/notion-research-documentation/examples/technical-investigation.md: sha256:2db3f3a1664e6bff4b196b0e96d76e8048fc641722f570cb156f36aed8e74d85
-    .agents/skills/notion-research-documentation/examples/trip-planning.md: sha256:3e2f7f8fc31fb2244af76a09649b8ecf2691ef737398ddef66d5da6e515c350b
-    .agents/skills/notion-research-documentation/reference/advanced-search.md: sha256:f9c70a3b731ce76f35aee7caa53888cc8b22dadc17dd0f54cce95933a0cbbe91
-    .agents/skills/notion-research-documentation/reference/citations.md: sha256:fc81043a5220a350ec17d818c43814f0a5fd466c6cbaaf732fc487d21833a5a6
-    .agents/skills/notion-research-documentation/reference/comparison-format.md: sha256:e80f6ca6573d5d776e24454df04b4a038498dcd2aa93d97edb4113cfdbd88851
-    .agents/skills/notion-research-documentation/reference/comparison-template.md: sha256:4c3af7b72a704beb22ab8741e97d26830421dbb5f489fdc53509fdcbe4000f2f
-    .agents/skills/notion-research-documentation/reference/comprehensive-report-format.md: sha256:956da824ce2e9c5a167dcca8322b18e29c0438ca91109f7e2cbede6785541979
-    .agents/skills/notion-research-documentation/reference/comprehensive-report-template.md: sha256:043096d757ab5cb681c8e0abc3783663dbc5afe544012f8a9a230b0c31d62882
-    .agents/skills/notion-research-documentation/reference/format-selection-guide.md: sha256:6280f5219e141b3e284fbe47e550a1bed1831de044eb0b1b145b43ac86f38133
-    .agents/skills/notion-research-documentation/reference/quick-brief-format.md: sha256:de02fca650fb676db4e2dd5772c9393b91fc9467edc2d4e33ca57df7ccd58d13
-    .agents/skills/notion-research-documentation/reference/quick-brief-template.md: sha256:280912ecdb1c1543038a883d6341587aa8afc8f699952b7449e314dbe68c9243
-    .agents/skills/notion-research-documentation/reference/research-summary-format.md: sha256:29308d84318a717c8f8550bbfaded1826d4f7372f658c68638380d6a2b58f89b
-    .agents/skills/notion-research-documentation/reference/research-summary-template.md: sha256:c1e704d6b28b4414fd8d37b07095859704e34ce92041fa872b15e53da15dfa2a
-    .claude/skills/notion-research-documentation/LICENSE.txt: sha256:0f377d9b2a1db642e4b0531ffa126e96d9bc6c085f8d9441f220fb25f723c6f8
-    .claude/skills/notion-research-documentation/SKILL.md: sha256:e88a46da978cf6f088a788fa92ee736df699a355a72f41f14bdc258bf3ef57e7
-    .claude/skills/notion-research-documentation/agents/openai.yaml: sha256:4b30833ad6a110f63a7809ee1f11f2154f2301f4ae845d0432208f386d97f3d3
-    .claude/skills/notion-research-documentation/assets/notion-small.svg: sha256:00f5e4b758cc5c3e36e783dca2fabfafd05169c2f2175063e56d2e1fb6a55f81
-    .claude/skills/notion-research-documentation/assets/notion.png: sha256:5eef1e62d96a3d09bc9d18e4140486c22799145b017033bd0924c2c49d741cd4
-    .claude/skills/notion-research-documentation/evaluations/README.md: sha256:3b4e26d61cf17f9357e5a80f90da662f3d858294f69cad5e94c620bf1ce29455
-    .claude/skills/notion-research-documentation/evaluations/basic-research.json: sha256:41077f0746f28d4e6a12d88c6c2a23ceb5590dc448df4ed8c1335165d0ac6bb9
-    .claude/skills/notion-research-documentation/evaluations/research-to-database.json: sha256:a442c3a60b864f98c2de80bc2e55176773fe31f87feab59b9d1bfd029966496d
-    .claude/skills/notion-research-documentation/examples/competitor-analysis.md: sha256:e51bf2f471d928c4c908f85c86fba81a1b42ceba468bb46024e33adf5c29e4ca
-    .claude/skills/notion-research-documentation/examples/market-research.md: sha256:cb4ed96c9763fe2309354a40a7822c4770a7952909c01b890b3962e0e01adc4d
-    .claude/skills/notion-research-documentation/examples/technical-investigation.md: sha256:2db3f3a1664e6bff4b196b0e96d76e8048fc641722f570cb156f36aed8e74d85
-    .claude/skills/notion-research-documentation/examples/trip-planning.md: sha256:3e2f7f8fc31fb2244af76a09649b8ecf2691ef737398ddef66d5da6e515c350b
-    .claude/skills/notion-research-documentation/reference/advanced-search.md: sha256:f9c70a3b731ce76f35aee7caa53888cc8b22dadc17dd0f54cce95933a0cbbe91
-    .claude/skills/notion-research-documentation/reference/citations.md: sha256:fc81043a5220a350ec17d818c43814f0a5fd466c6cbaaf732fc487d21833a5a6
-    .claude/skills/notion-research-documentation/reference/comparison-format.md: sha256:e80f6ca6573d5d776e24454df04b4a038498dcd2aa93d97edb4113cfdbd88851
-    .claude/skills/notion-research-documentation/reference/comparison-template.md: sha256:4c3af7b72a704beb22ab8741e97d26830421dbb5f489fdc53509fdcbe4000f2f
-    .claude/skills/notion-research-documentation/reference/comprehensive-report-format.md: sha256:956da824ce2e9c5a167dcca8322b18e29c0438ca91109f7e2cbede6785541979
-    .claude/skills/notion-research-documentation/reference/comprehensive-report-template.md: sha256:043096d757ab5cb681c8e0abc3783663dbc5afe544012f8a9a230b0c31d62882
-    .claude/skills/notion-research-documentation/reference/format-selection-guide.md: sha256:6280f5219e141b3e284fbe47e550a1bed1831de044eb0b1b145b43ac86f38133
-    .claude/skills/notion-research-documentation/reference/quick-brief-format.md: sha256:de02fca650fb676db4e2dd5772c9393b91fc9467edc2d4e33ca57df7ccd58d13
-    .claude/skills/notion-research-documentation/reference/quick-brief-template.md: sha256:280912ecdb1c1543038a883d6341587aa8afc8f699952b7449e314dbe68c9243
-    .claude/skills/notion-research-documentation/reference/research-summary-format.md: sha256:29308d84318a717c8f8550bbfaded1826d4f7372f658c68638380d6a2b58f89b
-    .claude/skills/notion-research-documentation/reference/research-summary-template.md: sha256:c1e704d6b28b4414fd8d37b07095859704e34ce92041fa872b15e53da15dfa2a
-  content_hash: sha256:b462225ca15173b614f2f747cb5a623c7ce1acdc6053812ce7968020106ab372
 - repo_url: vercel-labs/skills
   name: skills
   host: github.com
@@ -1370,6 +1171,51 @@ deployments:
   content_hash: sha256:8520c75ee89a853b88a11822c50d96a9db8dae6f40776870240a82441f7451e0
 - kind: project-relative
   target: claude
+  value: .claude/skills/applying-review-viewpoints
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/applying-review-viewpoints/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:dc4eb064b7cdfb5daa0ebbc218147a3239594dde37c1be80166f520b4ca9edde
+- kind: project-relative
+  target: claude
+  value: .claude/skills/applying-review-viewpoints/references/guidelines/backend.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:8623e13a1ec2ecef86cdd024e85cccf0b1d006b413075bb288d2a58e5224baa0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/applying-review-viewpoints/references/guidelines/common.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:5505f71e25444d83c5d8f20b2f791e7a5f633d5de9a2563afad5761e9cd0ee3c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/applying-review-viewpoints/references/guidelines/terraform.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:60e15a967ecf978ab8850b8835abaea0c0f9651bf96fa2214fd30b5130a139f5
+- kind: project-relative
+  target: claude
   value: .claude/skills/capturing-screens
   runtime: null
   scope: project
@@ -1385,10 +1231,10 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:097ab2b12f5d06b55b016968ddb63b3613f7721edb746a96318d81130ab023cc
+  content_hash: sha256:cdc8a2e593da8dbf177750b4ed98e5e8bdb29aa01b9899db25a906f3b45cd3a5
 - kind: project-relative
   target: claude
-  value: .claude/skills/checking-library-updates
+  value: .claude/skills/checking-dependency-reviews
   runtime: null
   scope: project
   owners:
@@ -1397,22 +1243,13 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/checking-library-updates/SKILL.md
+  value: .claude/skills/checking-dependency-reviews/SKILL.md
   runtime: null
   scope: project
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:718519da08a0df528e6aa003dce093d6bae33212834c9acf02ce1c4eec1609dd
-- kind: project-relative
-  target: claude
-  value: .claude/skills/checking-library-updates/schemas/verdict.json
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: sha256:a06ec4a04da88a2025ccd8fc9af58c2a928946f2628d4c33274e04a3b58057cf
+  content_hash: sha256:8d3f0197b6165fd02e10fd8fce585ee3f0abce9407eb120d00d856b0a3bc62d9
 - kind: project-relative
   target: claude
   value: .claude/skills/checking-review-findings
@@ -1430,7 +1267,16 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:705a0b91dc96441b01284fe58962fc296a6027d01f6ca9a72a0e07bdf992e026
+  content_hash: sha256:c5d79b69b0dc97b5fd53eee52fe24dcfc2f831b13a0462452c29c3c44c9187fd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/checking-review-findings/schemas/ci.json
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:bf8a29d92ef52cfa5cd1de9d7cb745f51d87e3efdc4f830acd331a1e94129d46
 - kind: project-relative
   target: claude
   value: .claude/skills/committing-git-changes
@@ -1448,7 +1294,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:707a441b6cc6cc833842109024b7b62bee216ca1ad166c067292e7700fef7507
+  content_hash: sha256:52d23dba899b8d818b127e40a53e6144faf3d7734b900ea23a330c83010eb14d
 - kind: project-relative
   target: claude
   value: .claude/skills/committing-git-changes/references/diagrams.md
@@ -1493,7 +1339,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:0c32f8d386b11f586e3991591ebe2f1c5465797c6a03cde0f0a124f72a5649c7
+  content_hash: sha256:15e2b775fefc0155ee7d2bbd1de3ba092bd6c2f4e7bddfc5ba3c9482262f6020
 - kind: project-relative
   target: claude
   value: .claude/skills/committing-git-changes/scripts/gitmojis.json
@@ -1520,7 +1366,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:be35b1edcd1dc8f01e3332d8449562ff06dbbc6dd446c30e95972708b99c6d07
+  content_hash: sha256:c7733d5ba8ba8c30ac1be540dcca6ab72bcef5dd15a63d2a66e9d02622f1f8ac
 - kind: project-relative
   target: claude
   value: .claude/skills/creating-pull-requests
@@ -1538,25 +1384,52 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:c0ca8dacdabc36a4d413d0dbb254a2b532ae6034897b1e1c90acca80c3ad8c9e
+  content_hash: sha256:7cb2dc9ef06e5f102234cd9bf395b527e4919bf8debd17c038ba103573347aba
 - kind: project-relative
   target: claude
-  value: .claude/skills/deploy-checklist
+  value: .claude/skills/creating-pull-requests/scripts/base-branch.sh
   runtime: null
   scope: project
   owners:
-  - anthropics/knowledge-work-plugins/engineering/skills/deploy-checklist
-  active_owner: anthropics/knowledge-work-plugins/engineering/skills/deploy-checklist
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:1276c32fd75b2bca485009b1c20cc34653fedae45acd1121655ba93145ae527a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/creating-verify-skills
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/deploy-checklist/SKILL.md
+  value: .claude/skills/creating-verify-skills/SKILL.md
   runtime: null
   scope: project
   owners:
-  - anthropics/knowledge-work-plugins/engineering/skills/deploy-checklist
-  active_owner: anthropics/knowledge-work-plugins/engineering/skills/deploy-checklist
-  content_hash: sha256:85ca53dc471970e3e12c36ec814ebf5f6cb9419016c55adb05ff34789bae3be9
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:af5f74812e8405c195c71e6bf4146ad562a4c0a08037d9fac0199ce67c941906
+- kind: project-relative
+  target: claude
+  value: .claude/skills/designing-changes
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/designing-changes/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:91ea9ae9253412a5e6283bb8315c2f7b2a89535eaccb29f9c90da10e4e8755d8
 - kind: project-relative
   target: claude
   value: .claude/skills/dispatching-tasks
@@ -1574,7 +1447,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:042aba5246774505e0ad994fc150dc86b0600fb691c5815866986439fc24854d
+  content_hash: sha256:996d027ba79801fce59020ee7d0277535dfa653ef235d8434d67401be7826ea8
 - kind: project-relative
   target: claude
   value: .claude/skills/domain-modeling
@@ -1638,24 +1511,6 @@ deployments:
   - vercel-labs/skills
   active_owner: vercel-labs/skills
   content_hash: sha256:c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/following-repo-conventions
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/following-repo-conventions/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: sha256:dc60306d2b760a6010fbfe3bba65c399b7de8b39a2a74986dd5dfbf20fa0d13d
 - kind: project-relative
   target: claude
   value: .claude/skills/frontend-design
@@ -1784,6 +1639,33 @@ deployments:
   content_hash: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
 - kind: project-relative
   target: claude
+  value: .claude/skills/handling-pr-review-inputs
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/handling-pr-review-inputs/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:22f45886ecac9a28b55572ac1254318a37ef312ac9771d0d0581b673b049370e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/handling-pr-review-inputs/references/input.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:d1e4ac122b2665c9742c20d3879720caa115027967de9f443c5f83d9107ccd2b
+- kind: project-relative
+  target: claude
   value: .claude/skills/handover
   runtime: null
   scope: project
@@ -1800,24 +1682,6 @@ deployments:
   - icchankun/skills
   active_owner: icchankun/skills
   content_hash: sha256:d77e7ea1613630c39cd43a9055adb6ab4592f87e7bacdf9166dd25aa001012c4
-- kind: project-relative
-  target: claude
-  value: .claude/skills/herdr-coding
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/herdr-coding/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: sha256:154a33a53a61a63fd548a6952b006dbe5a363f077637777060e88cea67a10136
 - kind: project-relative
   target: claude
   value: .claude/skills/herdr-core
@@ -3089,220 +2953,22 @@ deployments:
   content_hash: sha256:78b80afc94fcdc0177345d7cbd0abb83660f309a400266ff408325142db41b2c
 - kind: project-relative
   target: claude
-  value: .claude/skills/notion-research-documentation
+  value: .claude/skills/noting-repo-conventions
   runtime: null
   scope: project
   owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
+  - icchankun/skills
+  active_owner: icchankun/skills
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/notion-research-documentation/LICENSE.txt
+  value: .claude/skills/noting-repo-conventions/SKILL.md
   runtime: null
   scope: project
   owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:0f377d9b2a1db642e4b0531ffa126e96d9bc6c085f8d9441f220fb25f723c6f8
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:e88a46da978cf6f088a788fa92ee736df699a355a72f41f14bdc258bf3ef57e7
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:4b30833ad6a110f63a7809ee1f11f2154f2301f4ae845d0432208f386d97f3d3
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/assets/notion-small.svg
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:00f5e4b758cc5c3e36e783dca2fabfafd05169c2f2175063e56d2e1fb6a55f81
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/assets/notion.png
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:5eef1e62d96a3d09bc9d18e4140486c22799145b017033bd0924c2c49d741cd4
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/evaluations/README.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:3b4e26d61cf17f9357e5a80f90da662f3d858294f69cad5e94c620bf1ce29455
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/evaluations/basic-research.json
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:41077f0746f28d4e6a12d88c6c2a23ceb5590dc448df4ed8c1335165d0ac6bb9
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/evaluations/research-to-database.json
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:a442c3a60b864f98c2de80bc2e55176773fe31f87feab59b9d1bfd029966496d
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/examples/competitor-analysis.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:e51bf2f471d928c4c908f85c86fba81a1b42ceba468bb46024e33adf5c29e4ca
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/examples/market-research.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:cb4ed96c9763fe2309354a40a7822c4770a7952909c01b890b3962e0e01adc4d
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/examples/technical-investigation.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:2db3f3a1664e6bff4b196b0e96d76e8048fc641722f570cb156f36aed8e74d85
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/examples/trip-planning.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:3e2f7f8fc31fb2244af76a09649b8ecf2691ef737398ddef66d5da6e515c350b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/reference/advanced-search.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:f9c70a3b731ce76f35aee7caa53888cc8b22dadc17dd0f54cce95933a0cbbe91
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/reference/citations.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:fc81043a5220a350ec17d818c43814f0a5fd466c6cbaaf732fc487d21833a5a6
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/reference/comparison-format.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:e80f6ca6573d5d776e24454df04b4a038498dcd2aa93d97edb4113cfdbd88851
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/reference/comparison-template.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:4c3af7b72a704beb22ab8741e97d26830421dbb5f489fdc53509fdcbe4000f2f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/reference/comprehensive-report-format.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:956da824ce2e9c5a167dcca8322b18e29c0438ca91109f7e2cbede6785541979
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/reference/comprehensive-report-template.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:043096d757ab5cb681c8e0abc3783663dbc5afe544012f8a9a230b0c31d62882
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/reference/format-selection-guide.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:6280f5219e141b3e284fbe47e550a1bed1831de044eb0b1b145b43ac86f38133
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/reference/quick-brief-format.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:de02fca650fb676db4e2dd5772c9393b91fc9467edc2d4e33ca57df7ccd58d13
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/reference/quick-brief-template.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:280912ecdb1c1543038a883d6341587aa8afc8f699952b7449e314dbe68c9243
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/reference/research-summary-format.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:29308d84318a717c8f8550bbfaded1826d4f7372f658c68638380d6a2b58f89b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/notion-research-documentation/reference/research-summary-template.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:c1e704d6b28b4414fd8d37b07095859704e34ce92041fa872b15e53da15dfa2a
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:cf814e9da836c0359fc36735dd0d3f7412b27aaab2550a72e6ddfa3e9c1e3040
 - kind: project-relative
   target: claude
   value: .claude/skills/planning-manual-checks
@@ -3320,7 +2986,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:935fd497f9455ec9daf1659d65c19707b74734f28332e7a926f504d4caec64d3
+  content_hash: sha256:cc6200f00ce021e6a9c4cf71b8a9c465ca426b092f24f65aaea05065ce441e75
 - kind: project-relative
   target: claude
   value: .claude/skills/planning-manual-checks/references/viewpoints.md
@@ -3440,96 +3106,6 @@ deployments:
   content_hash: sha256:1c800b897824cb54394c34265d8ebffdbb530adfc8d612c5d798b667a1799f48
 - kind: project-relative
   target: claude
-  value: .claude/skills/project-artifact
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/project-artifact
-  active_owner: anthropics/claude-plugins-official/plugins/project-artifact
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/project-artifact/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/project-artifact
-  active_owner: anthropics/claude-plugins-official/plugins/project-artifact
-  content_hash: sha256:5417e25c920250af113b8e3fe7bf749be71a5d32769a0120e61cd4be8e0ff54f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/project-artifact/swe.md
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/project-artifact
-  active_owner: anthropics/claude-plugins-official/plugins/project-artifact
-  content_hash: sha256:396b7cfa9c99b78b44326cf4add4f7ac8e07d07d76c56697b84b44197c77b4ce
-- kind: project-relative
-  target: claude
-  value: .claude/skills/project-artifact/template.html
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/project-artifact
-  active_owner: anthropics/claude-plugins-official/plugins/project-artifact
-  content_hash: sha256:467b8ec1ad799591e099012711e072352395c0b897029200661e852374be9764
-- kind: project-relative
-  target: claude
-  value: .claude/skills/prompt-master
-  runtime: null
-  scope: project
-  owners:
-  - nidhinjs/prompt-master
-  active_owner: nidhinjs/prompt-master
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/prompt-master/LICENSE
-  runtime: null
-  scope: project
-  owners:
-  - nidhinjs/prompt-master
-  active_owner: nidhinjs/prompt-master
-  content_hash: sha256:29e8ba0b54274eaa92b7cb074fe1765ba7b83993e0d2605e5308c6972a47daa7
-- kind: project-relative
-  target: claude
-  value: .claude/skills/prompt-master/README.md
-  runtime: null
-  scope: project
-  owners:
-  - nidhinjs/prompt-master
-  active_owner: nidhinjs/prompt-master
-  content_hash: sha256:3a43506bd5d3c19e39fd16cdacfc8b199107291801867099dbf330c5da5a38e7
-- kind: project-relative
-  target: claude
-  value: .claude/skills/prompt-master/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - nidhinjs/prompt-master
-  active_owner: nidhinjs/prompt-master
-  content_hash: sha256:36e68cdcd62c38b2f99c2538c83fefb8c8837ea9b7eed75297fe76e45c452e75
-- kind: project-relative
-  target: claude
-  value: .claude/skills/prompt-master/references/patterns.md
-  runtime: null
-  scope: project
-  owners:
-  - nidhinjs/prompt-master
-  active_owner: nidhinjs/prompt-master
-  content_hash: sha256:95e7b16c32cdf7a5971a952cd40841875dea97fa7c96154e42f1afd2cf468d91
-- kind: project-relative
-  target: claude
-  value: .claude/skills/prompt-master/references/templates.md
-  runtime: null
-  scope: project
-  owners:
-  - nidhinjs/prompt-master
-  active_owner: nidhinjs/prompt-master
-  content_hash: sha256:164f151958cc8aa64954a1d35c1b57f99a58f2c57be9742a86defb9f171fabed
-- kind: project-relative
-  target: claude
   value: .claude/skills/recording-browser-videos
   runtime: null
   scope: project
@@ -3545,7 +3121,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:6cf8a486c133f5cf5f505b045fccd314a7a033346a55af51cd3bffb435b1af45
+  content_hash: sha256:198b9af4faceaaeedd085a9b6db2327b4174383e538b2d9dfeafcebed4eee20b
 - kind: project-relative
   target: claude
   value: .claude/skills/recording-browser-videos/references/browser.md
@@ -3554,7 +3130,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:3d66ca316dcb734df02d12e09bef15be7c86549fca5f381a18cbb6535a079f7c
+  content_hash: sha256:7eb82772a7eb38bbb5f50e86f00259871fb964baab1099918ab053c78dcf1a86
 - kind: project-relative
   target: claude
   value: .claude/skills/recording-browser-videos/scripts/decor.js
@@ -3572,7 +3148,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:83d83c71255c6fa42afcc0e0ed616d82fa23d1758c3ddec50293c52ad0f7cf5d
+  content_hash: sha256:8f2f548660f5709b1b80dd79bece05afbf062bc6c67216c65ef5af3578bc882a
 - kind: project-relative
   target: claude
   value: .claude/skills/recording-browser-videos/scripts/record-scenes.sh
@@ -3581,7 +3157,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:88186d8b38427130e3e207093db2dd93e1109a0a37efb392f4f1339e771d1b63
+  content_hash: sha256:5440dbea05540e4e71d76eb9ef12eac4f99770b7bc964fa29f949821dd6a124d
 - kind: project-relative
   target: claude
   value: .claude/skills/recording-manual-checks
@@ -3599,7 +3175,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:ad9431cac1fb8286a48faeed0e7fb440d190eb193d12f99fadefbf69c7d99202
+  content_hash: sha256:783041bf008837493ccfab79706fd30addfefb4331efad65e3c7fb5f4f96424e
 - kind: project-relative
   target: claude
   value: .claude/skills/resolving-pr-reviews
@@ -3617,7 +3193,16 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:d8ae8265312776f5dd56df177d78cc80341d38787464de4fd13146025e00e5b6
+  content_hash: sha256:c8a248d28df8682dc14fdd56cbeb589bc99385097a5ee6cb93b4a51bf8c02e9b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/resolving-pr-reviews/references/replies.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:9e492022f2aa2389614358d37a29adbaacb2644160e12c57227f02fd39a32001
 - kind: project-relative
   target: claude
   value: .claude/skills/resolving-pr-reviews/references/watching.md
@@ -3626,7 +3211,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:aa4221f46ecc51000a8d66e91dd4d4a12f006280bd8d8f76b5e0e3c863f90d65
+  content_hash: sha256:51fc06c6e5199d34171ce825282554fce1a6a4faa543e146ba27ac2df5225878
 - kind: project-relative
   target: claude
   value: .claude/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb
@@ -3635,7 +3220,52 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:89bf297bae877a59cdd5802665d28ed1c56c6587f14219ce59883e1b347f981d
+  content_hash: sha256:8c6beaba993368d7953ea6fb1d92d9fd6e7b069054deff2d98eaad864f41b764
+- kind: project-relative
+  target: claude
+  value: .claude/skills/resolving-pr-reviews/scripts/wait-copilot.sh
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:07a007a05b8ea4d032049a48c01f99c652b6ad56f847efbb8b50d09eed81e212
+- kind: project-relative
+  target: claude
+  value: .claude/skills/resolving-pr-reviews/scripts/watch-reviews.sh
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:aebc523e970d3960979a32d3aac5bfc8c613de38d2476ee9d403b2cbaf2e93df
+- kind: project-relative
+  target: claude
+  value: .claude/skills/reviewing-dependency-updates
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/reviewing-dependency-updates/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:549701882baa4f913d0053773fe944a4b679db2078ae1aaa805787e9e0a70be3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/reviewing-dependency-updates/schemas/verdict.json
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:f78fe31af4a62e506d4b69c8f97549be2804968455bcad23de8a5d52f8e196d6
 - kind: project-relative
   target: claude
   value: .claude/skills/reviewing-git-diffs
@@ -3653,7 +3283,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:dc7aa5dc296ce0288691e9866be74ef3b7d24396781742055bb463cb6fc2c8f0
+  content_hash: sha256:7e99fdabafef1ad3a8572ecb26037960d7fc20d463a2440d4ff495812e4316f6
 - kind: project-relative
   target: claude
   value: .claude/skills/reviewing-git-diffs/scripts/snapshot.sh
@@ -3680,61 +3310,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:8acaa8bb427f723e2e9b4f7e8b191c09d0715217fc78eb090f7ae4e899a50bda
-- kind: project-relative
-  target: claude
-  value: .claude/skills/reviewing-pull-requests/references/guidelines/backend.md
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: sha256:8623e13a1ec2ecef86cdd024e85cccf0b1d006b413075bb288d2a58e5224baa0
-- kind: project-relative
-  target: claude
-  value: .claude/skills/reviewing-pull-requests/references/guidelines/common.md
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: sha256:61176736594fa5c3678698220edbeef456081b3bf85f4dbbf362d5627e913a4f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/reviewing-pull-requests/references/guidelines/terraform.md
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: sha256:60e15a967ecf978ab8850b8835abaea0c0f9651bf96fa2214fd30b5130a139f5
-- kind: project-relative
-  target: claude
-  value: .claude/skills/reviewing-pull-requests/references/input.md
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: sha256:28271aa53b696fa8cd6f9b556d09d69fb4a72891392461794b0d87ce21bb81fe
-- kind: project-relative
-  target: claude
-  value: .claude/skills/reviewing-pull-requests/references/pr-content.md
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: sha256:b29cefc7f62337a3c6d2872f5080d2dcf6154a4638ead8009084640bfced5726
-- kind: project-relative
-  target: claude
-  value: .claude/skills/reviewing-pull-requests/references/viewpoints.md
-  runtime: null
-  scope: project
-  owners:
-  - icchankun/skills
-  active_owner: icchankun/skills
-  content_hash: sha256:208291667a894e0f30e4c635f584dbe702dba72f9dcb3ed495c4bc33876891ae
+  content_hash: sha256:c463dbac6461e46cf750131889882c397fcd1dd87efc7782c0ae9ed0021e598e
 - kind: project-relative
   target: claude
   value: .claude/skills/reviewing-pull-requests/schemas/findings.json
@@ -3743,7 +3319,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:9d488b047b22a4d9e193b0ad13fcce448cc1b9c6c7db10ea1f03413bd72bf191
+  content_hash: sha256:2f5c70acfbd54235a9ecb3daa491e61457173c889720e9a8802dd98a46fdbd70
 - kind: project-relative
   target: claude
   value: .claude/skills/running-dev-flow
@@ -3761,43 +3337,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:175c293dacffc91f35c90e692e196e571b8d135ad21a9dac8e16fe846155b52e
-- kind: project-relative
-  target: claude
-  value: .claude/skills/session-report
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/session-report
-  active_owner: anthropics/claude-plugins-official/plugins/session-report
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/session-report/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/session-report
-  active_owner: anthropics/claude-plugins-official/plugins/session-report
-  content_hash: sha256:ef0fbc4259a41b7fd61b517fb1c9a95f02b83ea3c79ba0b3afbeee4942570397
-- kind: project-relative
-  target: claude
-  value: .claude/skills/session-report/analyze-sessions.mjs
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/session-report
-  active_owner: anthropics/claude-plugins-official/plugins/session-report
-  content_hash: sha256:7e660e93b4089e9262c822f36f7233f55b77d2d6d7e19dd664596cd90c6331ea
-- kind: project-relative
-  target: claude
-  value: .claude/skills/session-report/template.html
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/session-report
-  active_owner: anthropics/claude-plugins-official/plugins/session-report
-  content_hash: sha256:b2981488f8e9eeadb305330e8f6ddf795b0360d756a7f1f175f8320811202fc3
+  content_hash: sha256:dfe33c1ddf7bd6e69a62d41a9dcc4eafb96104ad747c031e438d4f4aa035788c
 - kind: project-relative
   target: claude
   value: .claude/skills/stacking-pull-requests
@@ -3815,43 +3355,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:ccb0692ee20435a5c693145a3dd58a11c1086775324d7fa6f581e67749894dd0
-- kind: project-relative
-  target: claude
-  value: .claude/skills/system-design
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/knowledge-work-plugins/engineering/skills/system-design
-  active_owner: anthropics/knowledge-work-plugins/engineering/skills/system-design
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/system-design/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/knowledge-work-plugins/engineering/skills/system-design
-  active_owner: anthropics/knowledge-work-plugins/engineering/skills/system-design
-  content_hash: sha256:8f28eca99f2208872fc2483fcc93326b628f4f73116e91309a95e05da86a0ab5
-- kind: project-relative
-  target: claude
-  value: .claude/skills/testing-strategy
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/knowledge-work-plugins/engineering/skills/testing-strategy
-  active_owner: anthropics/knowledge-work-plugins/engineering/skills/testing-strategy
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/testing-strategy/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/knowledge-work-plugins/engineering/skills/testing-strategy
-  active_owner: anthropics/knowledge-work-plugins/engineering/skills/testing-strategy
-  content_hash: sha256:5c5e95830754bbdd838213fa05fc8f07523f591fd558fd3c86031ffd479f7a9e
+  content_hash: sha256:67871bcb3b36905038cc7878eb777ba62b2fdeedbf5f23d3f8ba05eea37f8d60
 - kind: project-relative
   target: claude
   value: .claude/skills/to-questionnaire
@@ -4025,6 +3529,51 @@ deployments:
   content_hash: sha256:e46bbb3636cb56a383e822ae8004b56997bb9ca09f8dde799c8f4f2d311cd7e3
 - kind: project-relative
   target: legacy
+  value: .agents/skills/applying-review-viewpoints
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/applying-review-viewpoints/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:dc4eb064b7cdfb5daa0ebbc218147a3239594dde37c1be80166f520b4ca9edde
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/applying-review-viewpoints/references/guidelines/backend.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:8623e13a1ec2ecef86cdd024e85cccf0b1d006b413075bb288d2a58e5224baa0
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/applying-review-viewpoints/references/guidelines/common.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:5505f71e25444d83c5d8f20b2f791e7a5f633d5de9a2563afad5761e9cd0ee3c
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/applying-review-viewpoints/references/guidelines/terraform.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:60e15a967ecf978ab8850b8835abaea0c0f9651bf96fa2214fd30b5130a139f5
+- kind: project-relative
+  target: legacy
   value: .agents/skills/capturing-screens
   runtime: null
   scope: project
@@ -4040,7 +3589,25 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:097ab2b12f5d06b55b016968ddb63b3613f7721edb746a96318d81130ab023cc
+  content_hash: sha256:cdc8a2e593da8dbf177750b4ed98e5e8bdb29aa01b9899db25a906f3b45cd3a5
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/checking-dependency-reviews
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/checking-dependency-reviews/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:8d3f0197b6165fd02e10fd8fce585ee3f0abce9407eb120d00d856b0a3bc62d9
 - kind: project-relative
   target: legacy
   value: .agents/skills/checking-library-updates
@@ -4085,7 +3652,16 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:705a0b91dc96441b01284fe58962fc296a6027d01f6ca9a72a0e07bdf992e026
+  content_hash: sha256:c5d79b69b0dc97b5fd53eee52fe24dcfc2f831b13a0462452c29c3c44c9187fd
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/checking-review-findings/schemas/ci.json
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:bf8a29d92ef52cfa5cd1de9d7cb745f51d87e3efdc4f830acd331a1e94129d46
 - kind: project-relative
   target: legacy
   value: .agents/skills/committing-git-changes
@@ -4103,7 +3679,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:707a441b6cc6cc833842109024b7b62bee216ca1ad166c067292e7700fef7507
+  content_hash: sha256:52d23dba899b8d818b127e40a53e6144faf3d7734b900ea23a330c83010eb14d
 - kind: project-relative
   target: legacy
   value: .agents/skills/committing-git-changes/references/diagrams.md
@@ -4148,7 +3724,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:0c32f8d386b11f586e3991591ebe2f1c5465797c6a03cde0f0a124f72a5649c7
+  content_hash: sha256:15e2b775fefc0155ee7d2bbd1de3ba092bd6c2f4e7bddfc5ba3c9482262f6020
 - kind: project-relative
   target: legacy
   value: .agents/skills/committing-git-changes/scripts/gitmojis.json
@@ -4175,7 +3751,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:be35b1edcd1dc8f01e3332d8449562ff06dbbc6dd446c30e95972708b99c6d07
+  content_hash: sha256:c7733d5ba8ba8c30ac1be540dcca6ab72bcef5dd15a63d2a66e9d02622f1f8ac
 - kind: project-relative
   target: legacy
   value: .agents/skills/creating-pull-requests
@@ -4193,25 +3769,52 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:c0ca8dacdabc36a4d413d0dbb254a2b532ae6034897b1e1c90acca80c3ad8c9e
+  content_hash: sha256:7cb2dc9ef06e5f102234cd9bf395b527e4919bf8debd17c038ba103573347aba
 - kind: project-relative
   target: legacy
-  value: .agents/skills/deploy-checklist
+  value: .agents/skills/creating-pull-requests/scripts/base-branch.sh
   runtime: null
   scope: project
   owners:
-  - anthropics/knowledge-work-plugins/engineering/skills/deploy-checklist
-  active_owner: anthropics/knowledge-work-plugins/engineering/skills/deploy-checklist
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:1276c32fd75b2bca485009b1c20cc34653fedae45acd1121655ba93145ae527a
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/creating-verify-skills
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
   content_hash: null
 - kind: project-relative
   target: legacy
-  value: .agents/skills/deploy-checklist/SKILL.md
+  value: .agents/skills/creating-verify-skills/SKILL.md
   runtime: null
   scope: project
   owners:
-  - anthropics/knowledge-work-plugins/engineering/skills/deploy-checklist
-  active_owner: anthropics/knowledge-work-plugins/engineering/skills/deploy-checklist
-  content_hash: sha256:85ca53dc471970e3e12c36ec814ebf5f6cb9419016c55adb05ff34789bae3be9
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:af5f74812e8405c195c71e6bf4146ad562a4c0a08037d9fac0199ce67c941906
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/designing-changes
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/designing-changes/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:91ea9ae9253412a5e6283bb8315c2f7b2a89535eaccb29f9c90da10e4e8755d8
 - kind: project-relative
   target: legacy
   value: .agents/skills/dispatching-tasks
@@ -4229,7 +3832,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:042aba5246774505e0ad994fc150dc86b0600fb691c5815866986439fc24854d
+  content_hash: sha256:996d027ba79801fce59020ee7d0277535dfa653ef235d8434d67401be7826ea8
 - kind: project-relative
   target: legacy
   value: .agents/skills/domain-modeling
@@ -4437,6 +4040,33 @@ deployments:
   - mattpocock/skills
   active_owner: mattpocock/skills
   content_hash: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/handling-pr-review-inputs
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/handling-pr-review-inputs/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:22f45886ecac9a28b55572ac1254318a37ef312ac9771d0d0581b673b049370e
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/handling-pr-review-inputs/references/input.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:d1e4ac122b2665c9742c20d3879720caa115027967de9f443c5f83d9107ccd2b
 - kind: project-relative
   target: legacy
   value: .agents/skills/handover
@@ -5762,220 +5392,22 @@ deployments:
   content_hash: sha256:78b80afc94fcdc0177345d7cbd0abb83660f309a400266ff408325142db41b2c
 - kind: project-relative
   target: legacy
-  value: .agents/skills/notion-research-documentation
+  value: .agents/skills/noting-repo-conventions
   runtime: null
   scope: project
   owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
+  - icchankun/skills
+  active_owner: icchankun/skills
   content_hash: null
 - kind: project-relative
   target: legacy
-  value: .agents/skills/notion-research-documentation/LICENSE.txt
+  value: .agents/skills/noting-repo-conventions/SKILL.md
   runtime: null
   scope: project
   owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:0f377d9b2a1db642e4b0531ffa126e96d9bc6c085f8d9441f220fb25f723c6f8
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:e88a46da978cf6f088a788fa92ee736df699a355a72f41f14bdc258bf3ef57e7
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/agents/openai.yaml
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:4b30833ad6a110f63a7809ee1f11f2154f2301f4ae845d0432208f386d97f3d3
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/assets/notion-small.svg
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:00f5e4b758cc5c3e36e783dca2fabfafd05169c2f2175063e56d2e1fb6a55f81
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/assets/notion.png
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:5eef1e62d96a3d09bc9d18e4140486c22799145b017033bd0924c2c49d741cd4
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/evaluations/README.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:3b4e26d61cf17f9357e5a80f90da662f3d858294f69cad5e94c620bf1ce29455
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/evaluations/basic-research.json
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:41077f0746f28d4e6a12d88c6c2a23ceb5590dc448df4ed8c1335165d0ac6bb9
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/evaluations/research-to-database.json
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:a442c3a60b864f98c2de80bc2e55176773fe31f87feab59b9d1bfd029966496d
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/examples/competitor-analysis.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:e51bf2f471d928c4c908f85c86fba81a1b42ceba468bb46024e33adf5c29e4ca
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/examples/market-research.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:cb4ed96c9763fe2309354a40a7822c4770a7952909c01b890b3962e0e01adc4d
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/examples/technical-investigation.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:2db3f3a1664e6bff4b196b0e96d76e8048fc641722f570cb156f36aed8e74d85
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/examples/trip-planning.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:3e2f7f8fc31fb2244af76a09649b8ecf2691ef737398ddef66d5da6e515c350b
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/reference/advanced-search.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:f9c70a3b731ce76f35aee7caa53888cc8b22dadc17dd0f54cce95933a0cbbe91
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/reference/citations.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:fc81043a5220a350ec17d818c43814f0a5fd466c6cbaaf732fc487d21833a5a6
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/reference/comparison-format.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:e80f6ca6573d5d776e24454df04b4a038498dcd2aa93d97edb4113cfdbd88851
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/reference/comparison-template.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:4c3af7b72a704beb22ab8741e97d26830421dbb5f489fdc53509fdcbe4000f2f
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/reference/comprehensive-report-format.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:956da824ce2e9c5a167dcca8322b18e29c0438ca91109f7e2cbede6785541979
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/reference/comprehensive-report-template.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:043096d757ab5cb681c8e0abc3783663dbc5afe544012f8a9a230b0c31d62882
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/reference/format-selection-guide.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:6280f5219e141b3e284fbe47e550a1bed1831de044eb0b1b145b43ac86f38133
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/reference/quick-brief-format.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:de02fca650fb676db4e2dd5772c9393b91fc9467edc2d4e33ca57df7ccd58d13
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/reference/quick-brief-template.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:280912ecdb1c1543038a883d6341587aa8afc8f699952b7449e314dbe68c9243
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/reference/research-summary-format.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:29308d84318a717c8f8550bbfaded1826d4f7372f658c68638380d6a2b58f89b
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/notion-research-documentation/reference/research-summary-template.md
-  runtime: null
-  scope: project
-  owners:
-  - openai/skills/skills/.curated/notion-research-documentation
-  active_owner: openai/skills/skills/.curated/notion-research-documentation
-  content_hash: sha256:c1e704d6b28b4414fd8d37b07095859704e34ce92041fa872b15e53da15dfa2a
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:cf814e9da836c0359fc36735dd0d3f7412b27aaab2550a72e6ddfa3e9c1e3040
 - kind: project-relative
   target: legacy
   value: .agents/skills/planning-manual-checks
@@ -5993,7 +5425,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:935fd497f9455ec9daf1659d65c19707b74734f28332e7a926f504d4caec64d3
+  content_hash: sha256:cc6200f00ce021e6a9c4cf71b8a9c465ca426b092f24f65aaea05065ce441e75
 - kind: project-relative
   target: legacy
   value: .agents/skills/planning-manual-checks/references/viewpoints.md
@@ -6113,96 +5545,6 @@ deployments:
   content_hash: sha256:1c800b897824cb54394c34265d8ebffdbb530adfc8d612c5d798b667a1799f48
 - kind: project-relative
   target: legacy
-  value: .agents/skills/project-artifact
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/project-artifact
-  active_owner: anthropics/claude-plugins-official/plugins/project-artifact
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/project-artifact/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/project-artifact
-  active_owner: anthropics/claude-plugins-official/plugins/project-artifact
-  content_hash: sha256:5417e25c920250af113b8e3fe7bf749be71a5d32769a0120e61cd4be8e0ff54f
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/project-artifact/swe.md
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/project-artifact
-  active_owner: anthropics/claude-plugins-official/plugins/project-artifact
-  content_hash: sha256:396b7cfa9c99b78b44326cf4add4f7ac8e07d07d76c56697b84b44197c77b4ce
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/project-artifact/template.html
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/project-artifact
-  active_owner: anthropics/claude-plugins-official/plugins/project-artifact
-  content_hash: sha256:467b8ec1ad799591e099012711e072352395c0b897029200661e852374be9764
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/prompt-master
-  runtime: null
-  scope: project
-  owners:
-  - nidhinjs/prompt-master
-  active_owner: nidhinjs/prompt-master
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/prompt-master/LICENSE
-  runtime: null
-  scope: project
-  owners:
-  - nidhinjs/prompt-master
-  active_owner: nidhinjs/prompt-master
-  content_hash: sha256:29e8ba0b54274eaa92b7cb074fe1765ba7b83993e0d2605e5308c6972a47daa7
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/prompt-master/README.md
-  runtime: null
-  scope: project
-  owners:
-  - nidhinjs/prompt-master
-  active_owner: nidhinjs/prompt-master
-  content_hash: sha256:3a43506bd5d3c19e39fd16cdacfc8b199107291801867099dbf330c5da5a38e7
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/prompt-master/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - nidhinjs/prompt-master
-  active_owner: nidhinjs/prompt-master
-  content_hash: sha256:36e68cdcd62c38b2f99c2538c83fefb8c8837ea9b7eed75297fe76e45c452e75
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/prompt-master/references/patterns.md
-  runtime: null
-  scope: project
-  owners:
-  - nidhinjs/prompt-master
-  active_owner: nidhinjs/prompt-master
-  content_hash: sha256:95e7b16c32cdf7a5971a952cd40841875dea97fa7c96154e42f1afd2cf468d91
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/prompt-master/references/templates.md
-  runtime: null
-  scope: project
-  owners:
-  - nidhinjs/prompt-master
-  active_owner: nidhinjs/prompt-master
-  content_hash: sha256:164f151958cc8aa64954a1d35c1b57f99a58f2c57be9742a86defb9f171fabed
-- kind: project-relative
-  target: legacy
   value: .agents/skills/recording-browser-videos
   runtime: null
   scope: project
@@ -6218,7 +5560,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:6cf8a486c133f5cf5f505b045fccd314a7a033346a55af51cd3bffb435b1af45
+  content_hash: sha256:198b9af4faceaaeedd085a9b6db2327b4174383e538b2d9dfeafcebed4eee20b
 - kind: project-relative
   target: legacy
   value: .agents/skills/recording-browser-videos/references/browser.md
@@ -6227,7 +5569,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:3d66ca316dcb734df02d12e09bef15be7c86549fca5f381a18cbb6535a079f7c
+  content_hash: sha256:7eb82772a7eb38bbb5f50e86f00259871fb964baab1099918ab053c78dcf1a86
 - kind: project-relative
   target: legacy
   value: .agents/skills/recording-browser-videos/scripts/decor.js
@@ -6245,7 +5587,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:83d83c71255c6fa42afcc0e0ed616d82fa23d1758c3ddec50293c52ad0f7cf5d
+  content_hash: sha256:8f2f548660f5709b1b80dd79bece05afbf062bc6c67216c65ef5af3578bc882a
 - kind: project-relative
   target: legacy
   value: .agents/skills/recording-browser-videos/scripts/record-scenes.sh
@@ -6254,7 +5596,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:88186d8b38427130e3e207093db2dd93e1109a0a37efb392f4f1339e771d1b63
+  content_hash: sha256:5440dbea05540e4e71d76eb9ef12eac4f99770b7bc964fa29f949821dd6a124d
 - kind: project-relative
   target: legacy
   value: .agents/skills/recording-manual-checks
@@ -6272,7 +5614,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:ad9431cac1fb8286a48faeed0e7fb440d190eb193d12f99fadefbf69c7d99202
+  content_hash: sha256:783041bf008837493ccfab79706fd30addfefb4331efad65e3c7fb5f4f96424e
 - kind: project-relative
   target: legacy
   value: .agents/skills/resolving-pr-reviews
@@ -6290,7 +5632,16 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:d8ae8265312776f5dd56df177d78cc80341d38787464de4fd13146025e00e5b6
+  content_hash: sha256:c8a248d28df8682dc14fdd56cbeb589bc99385097a5ee6cb93b4a51bf8c02e9b
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/resolving-pr-reviews/references/replies.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:9e492022f2aa2389614358d37a29adbaacb2644160e12c57227f02fd39a32001
 - kind: project-relative
   target: legacy
   value: .agents/skills/resolving-pr-reviews/references/watching.md
@@ -6299,7 +5650,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:aa4221f46ecc51000a8d66e91dd4d4a12f006280bd8d8f76b5e0e3c863f90d65
+  content_hash: sha256:51fc06c6e5199d34171ce825282554fce1a6a4faa543e146ba27ac2df5225878
 - kind: project-relative
   target: legacy
   value: .agents/skills/resolving-pr-reviews/scripts/fetch_pr_comments.rb
@@ -6308,7 +5659,52 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:89bf297bae877a59cdd5802665d28ed1c56c6587f14219ce59883e1b347f981d
+  content_hash: sha256:8c6beaba993368d7953ea6fb1d92d9fd6e7b069054deff2d98eaad864f41b764
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/resolving-pr-reviews/scripts/wait-copilot.sh
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:07a007a05b8ea4d032049a48c01f99c652b6ad56f847efbb8b50d09eed81e212
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/resolving-pr-reviews/scripts/watch-reviews.sh
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:aebc523e970d3960979a32d3aac5bfc8c613de38d2476ee9d403b2cbaf2e93df
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/reviewing-dependency-updates
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: null
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/reviewing-dependency-updates/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:549701882baa4f913d0053773fe944a4b679db2078ae1aaa805787e9e0a70be3
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/reviewing-dependency-updates/schemas/verdict.json
+  runtime: null
+  scope: project
+  owners:
+  - icchankun/skills
+  active_owner: icchankun/skills
+  content_hash: sha256:f78fe31af4a62e506d4b69c8f97549be2804968455bcad23de8a5d52f8e196d6
 - kind: project-relative
   target: legacy
   value: .agents/skills/reviewing-git-diffs
@@ -6326,7 +5722,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:dc7aa5dc296ce0288691e9866be74ef3b7d24396781742055bb463cb6fc2c8f0
+  content_hash: sha256:7e99fdabafef1ad3a8572ecb26037960d7fc20d463a2440d4ff495812e4316f6
 - kind: project-relative
   target: legacy
   value: .agents/skills/reviewing-git-diffs/scripts/snapshot.sh
@@ -6353,7 +5749,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:8acaa8bb427f723e2e9b4f7e8b191c09d0715217fc78eb090f7ae4e899a50bda
+  content_hash: sha256:c463dbac6461e46cf750131889882c397fcd1dd87efc7782c0ae9ed0021e598e
 - kind: project-relative
   target: legacy
   value: .agents/skills/reviewing-pull-requests/references/guidelines/backend.md
@@ -6416,7 +5812,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:9d488b047b22a4d9e193b0ad13fcce448cc1b9c6c7db10ea1f03413bd72bf191
+  content_hash: sha256:2f5c70acfbd54235a9ecb3daa491e61457173c889720e9a8802dd98a46fdbd70
 - kind: project-relative
   target: legacy
   value: .agents/skills/reviewing-writing
@@ -6470,43 +5866,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:175c293dacffc91f35c90e692e196e571b8d135ad21a9dac8e16fe846155b52e
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/session-report
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/session-report
-  active_owner: anthropics/claude-plugins-official/plugins/session-report
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/session-report/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/session-report
-  active_owner: anthropics/claude-plugins-official/plugins/session-report
-  content_hash: sha256:ef0fbc4259a41b7fd61b517fb1c9a95f02b83ea3c79ba0b3afbeee4942570397
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/session-report/analyze-sessions.mjs
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/session-report
-  active_owner: anthropics/claude-plugins-official/plugins/session-report
-  content_hash: sha256:7e660e93b4089e9262c822f36f7233f55b77d2d6d7e19dd664596cd90c6331ea
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/session-report/template.html
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/claude-plugins-official/plugins/session-report
-  active_owner: anthropics/claude-plugins-official/plugins/session-report
-  content_hash: sha256:b2981488f8e9eeadb305330e8f6ddf795b0360d756a7f1f175f8320811202fc3
+  content_hash: sha256:dfe33c1ddf7bd6e69a62d41a9dcc4eafb96104ad747c031e438d4f4aa035788c
 - kind: project-relative
   target: legacy
   value: .agents/skills/stacking-pull-requests
@@ -6524,43 +5884,7 @@ deployments:
   owners:
   - icchankun/skills
   active_owner: icchankun/skills
-  content_hash: sha256:ccb0692ee20435a5c693145a3dd58a11c1086775324d7fa6f581e67749894dd0
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/system-design
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/knowledge-work-plugins/engineering/skills/system-design
-  active_owner: anthropics/knowledge-work-plugins/engineering/skills/system-design
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/system-design/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/knowledge-work-plugins/engineering/skills/system-design
-  active_owner: anthropics/knowledge-work-plugins/engineering/skills/system-design
-  content_hash: sha256:8f28eca99f2208872fc2483fcc93326b628f4f73116e91309a95e05da86a0ab5
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/testing-strategy
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/knowledge-work-plugins/engineering/skills/testing-strategy
-  active_owner: anthropics/knowledge-work-plugins/engineering/skills/testing-strategy
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/testing-strategy/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/knowledge-work-plugins/engineering/skills/testing-strategy
-  active_owner: anthropics/knowledge-work-plugins/engineering/skills/testing-strategy
-  content_hash: sha256:5c5e95830754bbdd838213fa05fc8f07523f591fd558fd3c86031ffd479f7a9e
+  content_hash: sha256:67871bcb3b36905038cc7878eb777ba62b2fdeedbf5f23d3f8ba05eea37f8d60
 - kind: project-relative
   target: legacy
   value: .agents/skills/to-questionnaire
