@@ -42,8 +42,9 @@
 #   - モデルは ~/.codex/config.toml の値を使わず、ここで決める。その値は Codex の
 #     /model で書き換わり、役割ごとに effort も変えるため。
 #   - 実行ごとの入力と Codex の結果は ~/.local/state/codex-pr-review/ に残す。
-#   - pending の待機除外は ~/.config/codex-pr-review/config.json の skip_pending_checks で指定する。
-#     失敗・キャンセルは除外しない。
+#   - 結果を見ない check は ~/.config/codex-pr-review/config.json の ignore_checks に
+#     {"owner/repo": ["check の名前"]} の形で指定する。"*" は全リポジトリに効く。
+#     落ちても動いている途中でも CI の判定から外し、advisor にも渡さない。
 
 set -euo pipefail
 
@@ -54,7 +55,7 @@ readonly ADVISOR_EFFORT=xhigh
 # 2回目以降は前回からの差分と、前回の指摘だけを見るので、1段軽くする。
 readonly LATER_REVIEWER_EFFORT=medium
 readonly LATER_ADVISOR_EFFORT=high
-readonly MAX_ROUNDS=5
+readonly MAX_ROUNDS=3
 # 指摘が残っていないのに CI が落ちたまま、これだけたったら人に任せる。
 readonly CI_WAIT_HOURS=24
 # advisor に渡す、落ちた job ごとのログの行数。末尾から取る。
@@ -202,25 +203,26 @@ author_replied() {
   [ -n "$at" ] && [[ "$at" > "$last_at" ]]
 }
 
+ignored_checks() {
+  [ -e "$CONFIG_FILE" ] || { printf '[]\n'; return; }
+  jq -ces --arg repo "$repo" '
+    if length == 1 and (.[0] | type) == "object" then .[0].ignore_checks // {} else error("invalid config") end |
+    if type == "object" and all(.[]; type == "array" and all(.[]; type == "string"))
+    then (.["*"] // []) + (.[$repo] // []) else error("invalid ignore_checks") end' "$CONFIG_FILE"
+}
+
 # CI を取得できないときは unknown とし、自動承認しない。
 ci_state() {
-  local checks skipped='[]'
-  if [ -e "$CONFIG_FILE" ]; then
-    skipped=$(jq -ces '
-      if length == 1 and (.[0] | type) == "object" and (.[0].skip_pending_checks | type) == "array"
-        and all(.[0].skip_pending_checks[]; type == "string")
-      then .[0].skip_pending_checks else error("invalid skip_pending_checks") end' "$CONFIG_FILE") || {
-      printf 'unknown\n'
-      return
-    }
-  fi
+  local checks ignored
+  ignored=$(ignored_checks) || { printf 'unknown\n'; return; }
   checks=$(gh pr checks "$number" -R "$repo" --json name,bucket 2>/dev/null) || true
-  jq -ers --argjson skipped "$skipped" '
+  jq -ers --argjson ignored "$ignored" '
     if length != 1 then error("invalid response") else .[0] end |
     if type != "array" then error("invalid checks")
     elif any(.[]; (.name | type) != "string" or (.bucket | IN("pass", "fail", "pending", "skipping", "cancel") | not)) then error("invalid check")
-    elif any(.[]; .bucket == "fail" or .bucket == "cancel") then "fail"
-    elif any(.[]; .bucket == "pending" and (.name as $name | $skipped | index($name) == null)) then "pending"
+    else [.[] | select(.name as $name | $ignored | index($name) == null)] end |
+    if any(.[]; .bucket == "fail" or .bucket == "cancel") then "fail"
+    elif any(.[]; .bucket == "pending") then "pending"
     else "pass" end' <<<"$checks" 2>/dev/null || printf 'unknown\n'
 }
 
@@ -355,6 +357,14 @@ write_past_reviews() {
   done | jq -s . >"$run/input/past_reviews.json"
 }
 
+# どの PR の何回目でどれだけ使ったかを後から数えられるように、1回の実行を1行で残す。
+# 実行ごとのログは PR ごとのディレクトリに分かれていて、まとめて数えにくい。
+log_tokens() {
+  local tokens
+  tokens=$(awk '/tokens used/ { getline; gsub(/,/, ""); t = $1 } END { print t }' "$run/$1.log" 2>/dev/null) || true
+  printf '%s\t%s#%s\t%s\t%s\t%s\n' "$(date +%FT%T)" "$repo" "$number" "$round" "$1" "${tokens:-?}" >>"$STATE_DIR/tokens.tsv"
+}
+
 # Run one skill with codex exec and keep its JSON. Stop with the reset time
 # when the usage limit is reached. (codex exec で skill を1つ動かし、JSON を残す。
 # 利用枠を使い切ったら、戻る時刻を出して止める。)
@@ -366,19 +376,26 @@ run_codex() {
   fi
   if ! codex exec --ephemeral -m "$model" -c "model_reasoning_effort=$effort" -c 'default_permissions="dotfiles-readonly"' -c project_doc_max_bytes=0 \
     -C "$tree" --output-schema "$schema_file" -o "$run/$role.json" "$prompt" </dev/null >"$run/$role.log" 2>&1; then
+    log_tokens "$role"
     grep -i 'usage limit' "$run/$role.log" >&2 && exit 75
     die "the $role failed; see $run/$role.log"
   fi
   jq -e "$check" "$run/$role.json" >/dev/null || die "the $role did not return the schema; see $run/$role.json"
+  log_tokens "$role"
 }
 
 review() {
-  local effort=$REVIEWER_EFFORT advisor_effort=$ADVISOR_EFFORT
+  local effort=$REVIEWER_EFFORT advisor_effort=$ADVISOR_EFFORT own_later=
   if [ "$round" -gt 1 ]; then
     effort=$LATER_REVIEWER_EFFORT advisor_effort=$LATER_ADVISOR_EFFORT
+    # 自分の PR の nit と ask は1回目に出し切る。2回目以降も足すと、直すたびに
+    # 任意の指摘が増えて終わらない。
+    if [ "$author" = "$me" ]; then
+      own_later='このラウンドは must・should だけ挙げてください。'
+    fi
   fi
   run_codex reviewer "$REVIEWER_MODEL" "$effort" "$schema" '.findings | type == "array"' \
-    "\$reviewing-pull-requests を使って PR をレビューしてください。ラウンド: ${round}。入力のディレクトリ: $run/input。must・should に加え、nit・ask の観点も毎回確認してください。nit は、誤読を防ぐ命名、重複や不要な処理の削減、テストの意図の明確化など、具体的な利点のある任意の改善を積極的に挙げてください。ask は、コード・PR 本文・会話では分からず、回答が仕様や設計の判断に影響する確認事項を挙げてください。各指摘にコードの根拠と改善の利点、または確認したい判断を示してください。件数のノルマはなく、単なる好み・lint で分かるもの・既出の指摘は不要です。"
+    "\$reviewing-pull-requests を使って PR をレビューしてください。ラウンド: ${round}。入力のディレクトリ: $run/input。${own_later}テストの指摘は should 以上のときだけ挙げてください。ask は、コード・PR 本文・会話では分からず、回答が仕様や設計の判断に影響する確認事項を挙げてください。各指摘にコードの根拠と改善の利点、または確認したい判断を示してください。件数のノルマはなく、単なる好み・lint で分かるもの・既出の指摘は不要です。"
   # 確かめるものがない。今回の指摘も持ち越しもなければ、advisor は reviewer の JSON を
   # そのまま返すだけなので動かさない。
   if jq -e '.findings | length == 0' "$run/reviewer.json" >/dev/null && [ "$(jq length <<<"$open")" -eq 0 ]; then
@@ -386,7 +403,7 @@ review() {
     return
   fi
   run_codex advisor "$ADVISOR_MODEL" "$advisor_effort" "$schema" '.findings | type == "array"' \
-    "\$checking-review-findings を使って指摘を確かめてください。ラウンド: ${round}。入力のディレクトリ: ${run}/input。reviewer が返した JSON: $run/reviewer.json。nit・ask は、不具合ではないことや対応が任意であることだけを理由に落とさないでください。コードの根拠と具体的な改善の利点がある nit、コード・PR 本文・会話では解決せず回答が仕様や設計の判断に影響する ask は残してください。単なる好み、根拠の誤り、lint で分かるもの、既出の指摘は落としてください。残すために must・should へ格上げしないでください。"
+    "\$checking-review-findings を使って指摘を確かめてください。ラウンド: ${round}。入力のディレクトリ: ${run}/input。reviewer が返した JSON: $run/reviewer.json。コードの根拠と具体的な改善の利点がある nit、コード・PR 本文・会話では解決せず回答が仕様や設計の判断に影響する ask は残してください。単なる好み、根拠の誤り、lint で分かるもの、既出の指摘、テストについての nit は落としてください。残すために must・should へ格上げしないでください。"
 }
 
 # 差分の hunk の外を指す指摘は行を外す。GitHub はそこにインラインのコメントを付け
@@ -443,7 +460,10 @@ build_review() {
     | [$f[] | select(.severity != "fyi")] as $main
     | [$f[] | select(.severity == "fyi")] as $fyi
     # コードの行に付けられない指摘は、ほかに中身の出る場所がないので、一覧の下に書く。
-    | [$main[] | select(.line == null) | "", "### " + tag + " " + .title + where, "", detail] as $details
+    # 自分の PR の nit は行に付けず、ここにまとめる。任意の指摘が1件ずつスレッドに
+    # なると、resolve する手間のほうが大きい。
+    | ($author == $me) as $own
+    | [$main[] | select(.line == null or ($own and .severity == "nit")) | "", "### " + tag + " " + .title + where, "", detail] as $details
     | (.open // []) as $open
     | ([$open[] | select(.severity == "must" or .severity == "should") | .severity] | unique | sort_by({must: 0, should: 1}[.]) | map("[" + . + "]") | join(" / ")) as $blocking
     | (if any($f[], $open[]; .severity == "nit") then "[nit] は任意です。" else "" end) as $nit
@@ -469,14 +489,14 @@ build_review() {
         commit_id: $head,
         body: ($body | join("\n")),
         closings: {
-          ready: ("[must] / [should] の指摘は" + (if $round == 1 then "無く" else "残っておらず" end) + "、CI も通っています。" + $nit),
+          ready: ("[must] / [should] の指摘は" + (if $round == 1 then "無く" else "残っておらず" end) + "、CI も通っているので approve します。" + $nit),
           ci_waived: ("[must] / [should] の指摘は残っていません。" + $nit),
           comment: ($blocking + if $author == $me then " の対応をお願いします。" else " が直れば approve します。" end)
         },
         marker: ("<!-- codex-review:v1 round=" + ($round | tostring) + " head=" + $head + " open=" + $saved + " -->"),
         ready,
         disputed: (.disputed // false),
-        comments: [$f[] | select(.line != null) | {
+        comments: [$f[] | select(.line != null and (($own and .severity == "nit") | not)) | {
           path: .file, line, side: "RIGHT",
           body: (tag + " " + .title + "\n\n" + detail + "\n\n" + $footer)
         }],
@@ -595,7 +615,7 @@ finish_when_ci_done() {
 
   failed=$(gh pr checks "$number" -R "$repo" --json name,bucket,link \
     2>/dev/null) || true
-  failed=$(jq -ces 'if length == 1 and (.[0] | type) == "array" then [.[0][] | select(.bucket == "fail" or .bucket == "cancel") | {name, link}] | sort_by(.name) else error("invalid checks") end' <<<"$failed" 2>/dev/null) || {
+  failed=$(jq -ces --argjson ignored "$(ignored_checks)" 'if length == 1 and (.[0] | type) == "array" then [.[0][] | select((.bucket == "fail" or .bucket == "cancel") and (.name as $name | $ignored | index($name) == null)) | {name, link}] | sort_by(.name) else error("invalid checks") end' <<<"$failed" 2>/dev/null) || {
     result waiting
     exit 3
   }

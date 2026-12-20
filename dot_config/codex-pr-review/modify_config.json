@@ -5,6 +5,10 @@ import sys
 text = sys.stdin.read()
 config = json.loads(text) if text.strip() else {}
 config.setdefault('repositories', [])
-config.setdefault('skip_pending_checks', ['ci-ok'])
+ignored = config.setdefault('ignore_checks', {'*': ['ci-ok']})
+# 前の skip_pending_checks は、全リポジトリに効く "*" に移す
+for name in config.pop('skip_pending_checks', []):
+    if name not in ignored.setdefault('*', []):
+        ignored['*'].append(name)
 json.dump(config, sys.stdout, ensure_ascii=False, indent=2)
 print()
